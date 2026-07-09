@@ -1,0 +1,89 @@
+<Window x:Class="Zeytech.GelirGiderTakip.UI.Gorunumler.KayitPenceresi"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Icon="pack://application:,,,/Assets/app_icon.png"
+        Title="Yeni Hesap Oluştur"
+        Width="420" Height="580"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanResize"
+        Background="{DynamicResource WindowBackground}">
+
+    <Border Padding="30">
+        <StackPanel>
+            <!-- Başlık -->
+            <StackPanel HorizontalAlignment="Center" Margin="0,0,0,24">
+                <materialDesign:PackIcon Kind="AccountPlus" Width="48" Height="48"
+                                         Foreground="#00B4D8"
+                                         HorizontalAlignment="Center" Margin="0,0,0,10"/>
+                <TextBlock Text="Yeni Hesap Oluştur"
+                           FontSize="22" FontWeight="Bold"
+                           Foreground="{DynamicResource TextPrimary}"
+                           HorizontalAlignment="Center"/>
+                <TextBlock Text="Tüm alanları doldurun"
+                           FontSize="13" Foreground="{DynamicResource TextMuted}"
+                           HorizontalAlignment="Center" Margin="0,4,0,0"/>
+            </StackPanel>
+
+            <!-- Kullanıcı Adı -->
+            <TextBox x:Name="KullaniciAdiTextBox"
+                     materialDesign:HintAssist.Hint="Kullanıcı Adı (min. 3 karakter)"
+                     Style="{StaticResource ZeytechOutlinedTextBox}"
+                     Margin="0,0,0,12" FontSize="14"/>
+
+            <!-- Tam Ad -->
+            <TextBox x:Name="TamAdTextBox"
+                     materialDesign:HintAssist.Hint="Ad Soyad"
+                     Style="{StaticResource ZeytechOutlinedTextBox}"
+                     Margin="0,0,0,12" FontSize="14"/>
+
+            <!-- E-Posta -->
+            <TextBox x:Name="EpostaTextBox"
+                     materialDesign:HintAssist.Hint="E-Posta (opsiyonel)"
+                     Style="{StaticResource ZeytechOutlinedTextBox}"
+                     Margin="0,0,0,12" FontSize="14"/>
+
+            <!-- Şifre -->
+            <PasswordBox x:Name="SifrePasswordBox"
+                         materialDesign:HintAssist.Hint="Şifre (min. 6 karakter)"
+                         Style="{StaticResource ZeytechOutlinedPasswordBox}"
+                         Margin="0,0,0,12" FontSize="14"/>
+
+            <!-- Şifre Tekrar -->
+            <PasswordBox x:Name="SifreTekrarPasswordBox"
+                         materialDesign:HintAssist.Hint="Şifre Tekrar"
+                         Style="{StaticResource ZeytechOutlinedPasswordBox}"
+                         Margin="0,0,0,20" FontSize="14"/>
+
+            <!-- Butonlar -->
+            <Button x:Name="KaydetButonu"
+                    Content="KAYIT OL"
+                    Style="{StaticResource MaterialDesignRaisedButton}"
+                    Height="46" FontSize="15" FontWeight="Bold"
+                    Click="KaydetButonu_Click"
+                    Margin="0,0,0,10">
+                <Button.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#00B4D8" Offset="0"/>
+                        <GradientStop Color="#2563EB" Offset="1"/>
+                    </LinearGradientBrush>
+                </Button.Background>
+                <Button.BorderBrush>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#00B4D8" Offset="0"/>
+                        <GradientStop Color="#2563EB" Offset="1"/>
+                    </LinearGradientBrush>
+                </Button.BorderBrush>
+                <Button.Foreground>White</Button.Foreground>
+            </Button>
+
+            <Button x:Name="IptalButonu"
+                    Content="İPTAL"
+                    Style="{StaticResource MaterialDesignOutlinedButton}"
+                    Height="40" FontSize="14"
+                    Click="IptalButonu_Click"
+                    Foreground="{DynamicResource TextSecondary}"
+                    BorderBrush="{DynamicResource CardBorder}"/>
+        </StackPanel>
+    </Border>
+</Window>

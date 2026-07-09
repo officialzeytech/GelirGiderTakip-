@@ -1,0 +1,164 @@
+<UserControl x:Class="Zeytech.GelirGiderTakip.UI.Gorunumler.Widgetlar.AboneliklerWidget"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             mc:Ignorable="d" 
+             d:DesignHeight="400" d:DesignWidth="400"
+             Background="Transparent">
+
+    <Border CornerRadius="16" Padding="0" Margin="5" Cursor="Hand" MouseDown="Card_MouseDown" RenderTransformOrigin="0.5,0.5">
+        <Border.RenderTransform>
+            <TranslateTransform Y="0"/>
+        </Border.RenderTransform>
+        <Border.Style>
+            <Style TargetType="Border">
+                <Setter Property="BorderBrush" Value="#E2E8F0"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="Background">
+                    <Setter.Value>
+                        <SolidColorBrush Color="{DynamicResource CardBackgroundColor}"/>
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="Effect">
+                    <Setter.Value>
+                        <DropShadowEffect Color="#000000" Opacity="0.06" BlurRadius="12" ShadowDepth="1"/>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="BorderBrush" Value="#818CF8"/>
+                        <Setter Property="Effect">
+                            <Setter.Value>
+                                <DropShadowEffect Color="#6366F1" Opacity="0.2" BlurRadius="20" ShadowDepth="3"/>
+                            </Setter.Value>
+                        </Setter>
+                        <Setter Property="RenderTransform">
+                            <Setter.Value>
+                                <TranslateTransform Y="-3"/>
+                            </Setter.Value>
+                        </Setter>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+        </Border.Style>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            
+            <!-- Header -->
+            <Border Grid.Row="0" CornerRadius="15,15,0,0" Padding="18,14">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#8B5CF6" Offset="0"/>
+                        <GradientStop Color="#6D28D9" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal">
+                        <Border Background="Transparent" CornerRadius="10" Padding="6" Margin="0,0,12,0" BorderBrush="#FFFFFF30" BorderThickness="1">
+                            <materialDesign:PackIcon Kind="Repeat" Width="22" Height="22" Foreground="White"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Yaklaşan Abonelikler" FontSize="15" FontWeight="Bold" Foreground="White"/>
+                            <TextBlock x:Name="AbonelikSayisiText" Text="0 aktif abonelik" FontSize="11" Foreground="#FFFFFFBB" Margin="0,2,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <Border Grid.Column="1" Background="#20FFFFFF" CornerRadius="8" Padding="8,4" VerticalAlignment="Center">
+                        <TextBlock x:Name="ToplamAylikText" Text="₺0/ay" FontSize="12" FontWeight="Bold" Foreground="White"/>
+                    </Border>
+                </Grid>
+            </Border>
+            
+            <!-- Abonelik Listesi -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" MaxHeight="230" Padding="12,5">
+                <ItemsControl x:Name="AboneliklerItemsControl">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Vertical"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="{DynamicResource CardBackground}" CornerRadius="12" Padding="12" Margin="0,4" BorderBrush="{DynamicResource CardBorder}" BorderThickness="1">
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Style.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Background" Value="{DynamicResource SidebarHover}"/>
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    
+                                    <!-- Platform Logo / İkon -->
+                                    <Border Grid.Column="0" Background="{Binding LogoArkaPlan}" CornerRadius="10" Width="42" Height="42" Margin="0,0,12,0">
+                                        <Grid>
+                                            <TextBlock Visibility="{Binding LogoHarfGoster}" Text="{Binding LogoHarf}" FontSize="18" FontWeight="ExtraBold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            <materialDesign:PackIcon Visibility="{Binding LogoIkonGoster}" Kind="{Binding LogoIkon}" Width="24" Height="24" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Grid>
+                                    </Border>
+                                    
+                                    <!-- Bilgiler -->
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Ad}" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource TextPrimary}"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
+                                            <Border Background="{Binding DurumArkaPlan}" CornerRadius="4" Padding="6,2" Margin="0,0,8,0">
+                                                <TextBlock Text="{Binding TarihDurumStr}" FontSize="10" FontWeight="SemiBold" Foreground="{Binding DurumYaziRenk}"/>
+                                            </Border>
+                                            <TextBlock Text="{Binding PeriyotStr}" FontSize="11" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    
+                                    <!-- Tutar -->
+                                    <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right">
+                                        <TextBlock Text="{Binding TutarStr}" FontWeight="ExtraBold" FontSize="15" Foreground="{DynamicResource TextPrimary}" HorizontalAlignment="Right"/>
+                                        <TextBlock Text="{Binding PeriyotKisaStr}" FontSize="10" Foreground="{DynamicResource TextSecondary}" HorizontalAlignment="Right" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+            
+            <TextBlock x:Name="BosListeMesaji" Grid.Row="1" Text="Yaklaşan abonelik ödemesi bulunmuyor." 
+                       Foreground="{DynamicResource TextSecondary}" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" FontSize="13"/>
+
+            <!-- Alt Özet -->
+            <Border Grid.Row="2" CornerRadius="0,0,16,16" Padding="16,10" BorderBrush="{DynamicResource CardBorder}" BorderThickness="0,1,0,0">
+                <Border.Background>
+                    <SolidColorBrush Color="{DynamicResource CardBackgroundColor}" Opacity="0.5"/>
+                </Border.Background>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Bu Ay Ödenecek" FontSize="10" Foreground="{DynamicResource TextSecondary}"/>
+                        <TextBlock x:Name="BuAyOdenecekText" Text="₺0" FontSize="14" FontWeight="Bold" Foreground="#EF4444"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" HorizontalAlignment="Right">
+                        <TextBlock Text="Sonraki Ödeme" FontSize="10" Foreground="{DynamicResource TextSecondary}" HorizontalAlignment="Right"/>
+                        <TextBlock x:Name="SonrakiOdemeText" Text="-" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}" HorizontalAlignment="Right"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</UserControl>

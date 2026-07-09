@@ -1,0 +1,344 @@
+<Window x:Class="Zeytech.GelirGiderTakip.UI.Gorunumler.GirisPenceresi"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Icon="pack://application:,,,/Assets/logo1.png"
+        Title="ZEYTECH Teknoloji - Giriş"
+        Height="680" Width="1024"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize">
+
+    <Window.Resources>
+        <!-- Sıfır kenarlıklı, tamamen şeffaf TextBox şablonu -->
+        <Style x:Key="NakedTextBox" TargetType="TextBox">
+            <Setter Property="OverridesDefaultStyle" Value="True"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="Transparent"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                FocusVisualStyle="{x:Null}">
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                          Background="Transparent"
+                                          BorderThickness="0"
+                                          FocusVisualStyle="{x:Null}"
+                                          Padding="0"
+                                          VerticalAlignment="Center"
+                                          HorizontalAlignment="Stretch"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Sıfır kenarlıklı, tamamen şeffaf PasswordBox şablonu -->
+        <Style x:Key="NakedPasswordBox" TargetType="PasswordBox">
+            <Setter Property="OverridesDefaultStyle" Value="True"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="PasswordBox">
+                        <Border Background="Transparent"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                FocusVisualStyle="{x:Null}">
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                          Background="Transparent"
+                                          BorderThickness="0"
+                                          FocusVisualStyle="{x:Null}"
+                                          Padding="0"
+                                          VerticalAlignment="Center"
+                                          HorizontalAlignment="Stretch"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border CornerRadius="20" ClipToBounds="True">
+        <Border.Effect>
+            <DropShadowEffect Color="#0F172A" Opacity="0.35" BlurRadius="40" ShadowDepth="0"/>
+        </Border.Effect>
+
+        <Grid MouseLeftButtonDown="Pencere_Sube_MouseLeftButtonDown">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Arkaplan Resmi (tüm pencereyi kaplar) -->
+            <Image x:Name="ArkaplanImage" Grid.ColumnSpan="2" Stretch="Fill"/>
+
+            <!-- Sol Panel (Sadece DragMove için görünmez bir alan) -->
+            <Border Grid.Column="0" Background="Transparent"/>
+
+            <!-- Sağ Panel - Giriş Formu -->
+            <Grid Grid.Column="1">
+                <!-- Pencere Kontrol Butonları -->
+                <StackPanel Orientation="Horizontal" 
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Top"
+                            Margin="0,16,16,0">
+                    <!-- Küçült Butonu -->
+                    <Button Width="40" Height="40"
+                            Style="{StaticResource MaterialDesignIconButton}"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Cursor="Hand"
+                            Click="SimgeDurumuButonu_Click"
+                            ToolTip="Küçült"
+                            Foreground="White">
+                        <materialDesign:PackIcon Kind="WindowMinimize" Width="20" Height="20" Foreground="White"/>
+                    </Button>
+                    
+                    <!-- Tam Ekran Butonu -->
+                    <Button Width="40" Height="40"
+                            Style="{StaticResource MaterialDesignIconButton}"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Cursor="Hand"
+                            Click="MaximizeRestore_Click"
+                            ToolTip="Tam Ekran"
+                            Foreground="White">
+                        <materialDesign:PackIcon x:Name="MaximizeIcon" Kind="Fullscreen" Width="20" Height="20" Foreground="White"/>
+                    </Button>
+                    
+                    <!-- Kapat Butonu -->
+                    <Button Width="40" Height="40"
+                            Style="{StaticResource MaterialDesignIconButton}"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Cursor="Hand"
+                            Click="KapatButonu_Click"
+                            ToolTip="Kapat"
+                            Foreground="#F44336">
+                        <materialDesign:PackIcon Kind="Close" Width="20" Height="20"/>
+                    </Button>
+                </StackPanel>
+
+                <!-- Form Elemanları Container -->
+                <StackPanel Width="270" 
+                            VerticalAlignment="Top" 
+                            HorizontalAlignment="Center"
+                            Margin="0,270,0,0">
+
+                    <!-- Hoş Geldiniz Başlık Metinleri -->
+                    <TextBlock Text="Hoş Geldiniz!"
+                               FontSize="22"
+                               FontWeight="Bold"
+                               Foreground="#1E293B"
+                               HorizontalAlignment="Center"
+                               Margin="0,0,0,4"/>
+
+                    <TextBlock Text="Finans Yönetim Uygulaması Hesabınıza&#x0a;giriş yapın"
+                               FontSize="13"
+                               Foreground="#64748B"
+                               TextAlignment="Center"
+                               HorizontalAlignment="Center"
+                               Margin="0,0,0,24"/>
+
+                    <!-- Kullanıcı Adı Girişi -->
+                    <Border CornerRadius="20" 
+                            Background="#EAEFF5" 
+                            Height="40" 
+                            Margin="0,0,0,10" 
+                            BorderBrush="Transparent" 
+                            BorderThickness="0">
+                        <Grid Margin="12,0,12,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <!-- Kullanıcı İkonu -->
+                            <materialDesign:PackIcon Kind="Account" Width="18" Height="18" 
+                                                     Foreground="#8A94A6" 
+                                                     VerticalAlignment="Center" 
+                                                     Margin="0,0,8,0"/>
+                            
+                            <!-- Hint TextBlock -->
+                            <TextBlock Text="Kullanıcı adınızı girin" Grid.Column="1"
+                                       Foreground="#8A94A6" FontSize="13.5" VerticalAlignment="Center" Margin="1,0,0,0" IsHitTestVisible="False">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding ElementName=KullaniciAdiTextBox, Path=Text}" Value="">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+
+                            <!-- TextBox -->
+                            <TextBox x:Name="KullaniciAdiTextBox"
+                                     Grid.Column="1"
+                                     Style="{StaticResource NakedTextBox}"
+                                     Foreground="#1E293B"
+                                     CaretBrush="#1E293B"
+                                     FontSize="13.5"
+                                     VerticalAlignment="Center"
+                                     VerticalContentAlignment="Center"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- Şifre Girişi -->
+                    <Border CornerRadius="20" 
+                            Background="#EAEFF5" 
+                            Height="40" 
+                            Margin="0,0,0,16" 
+                            BorderBrush="Transparent" 
+                            BorderThickness="0">
+                        <Grid Margin="12,0,12,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <!-- Şifre Sol Kilit İkonu -->
+                            <materialDesign:PackIcon Kind="Lock" Width="16" Height="16" 
+                                                     Foreground="#8A94A6" 
+                                                     VerticalAlignment="Center" 
+                                                     Margin="0,0,10,0"/>
+
+                            <!-- Sifre Hint TextBlock -->
+                            <TextBlock x:Name="SifreHintTextBlock" Text="Şifrenizi girin" Grid.Column="1"
+                                       Foreground="#8A94A6" FontSize="13.5" VerticalAlignment="Center" Margin="1,0,0,0" IsHitTestVisible="False"/>
+
+                            <!-- PasswordBox -->
+                            <PasswordBox x:Name="SifrePasswordBox"
+                                         Grid.Column="1"
+                                         Style="{StaticResource NakedPasswordBox}"
+                                         Foreground="#1E293B"
+                                         CaretBrush="#1E293B"
+                                         FontSize="13.5"
+                                         VerticalAlignment="Center"
+                                         VerticalContentAlignment="Center"
+                                         KeyDown="SifrePasswordBox_KeyDown"
+                                         PasswordChanged="SifrePasswordBox_PasswordChanged"/>
+
+                            <!-- TextBox (Şifre Gösterimi İçin) -->
+                            <TextBox x:Name="SifreTextBox"
+                                     Grid.Column="1"
+                                     Style="{StaticResource NakedTextBox}"
+                                     Foreground="#1E293B"
+                                     CaretBrush="#1E293B"
+                                     FontSize="13.5"
+                                     VerticalAlignment="Center"
+                                     VerticalContentAlignment="Center"
+                                     Visibility="Collapsed"
+                                     KeyDown="SifreTextBox_KeyDown"
+                                     TextChanged="SifreTextBox_TextChanged"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- Giriş Yap Butonu -->
+                    <Button x:Name="GirisButonu"
+                            Height="42"
+                            Margin="0,0,0,14"
+                            Click="GirisButonu_Click"
+                            Cursor="Hand"
+                            BorderThickness="0">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border CornerRadius="21" BorderThickness="0">
+                                    <Border.Effect>
+                                        <DropShadowEffect Color="#7B61FF" Opacity="0.3" BlurRadius="12" ShadowDepth="2"/>
+                                    </Border.Effect>
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                            <GradientStop Color="#FF7A93" Offset="0"/>
+                                            <GradientStop Color="#7B61FF" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Button.Template>
+                        <TextBlock Text="GİRİŞ YAP" Foreground="White" FontSize="14" FontWeight="Bold"/>
+                    </Button>
+
+                    <!-- Seçenekler (Beni Hatırla ve Şifreyi Göster) -->
+                    <Grid Height="24" Margin="2,0,2,0">
+                        <CheckBox x:Name="BeniHatirlaCheckBox"
+                                  Content="Beni Hatırla"
+                                  HorizontalAlignment="Left"
+                                  VerticalAlignment="Center"
+                                  Foreground="#64748B"
+                                  FontSize="12"
+                                  Style="{StaticResource MaterialDesignCheckBox}"/>
+
+                        <CheckBox x:Name="SifreyiGosterCheckBox"
+                                  Content="Şifreyi Göster"
+                                  HorizontalAlignment="Right"
+                                  VerticalAlignment="Center"
+                                  Foreground="#64748B"
+                                  FontSize="12"
+                                  Style="{StaticResource MaterialDesignCheckBox}"
+                                  Checked="SifreyiGosterCheckBox_Changed"
+                                  Unchecked="SifreyiGosterCheckBox_Changed"/>
+                    </Grid>
+
+                    <!-- Hata Mesajı -->
+                    <Border x:Name="HataMesajiBorder"
+                            Background="#FFF1F2"
+                            BorderBrush="#FDA4AF"
+                            BorderThickness="1"
+                            CornerRadius="8"
+                            Padding="12,10"
+                            Margin="0,15,0,0"
+                            VerticalAlignment="Top"
+                            Visibility="Collapsed">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="AlertCircle" Width="18" Height="18"
+                                                     Foreground="#E11D48" VerticalAlignment="Center"
+                                                     Margin="0,0,8,0"/>
+                            <TextBlock x:Name="HataMesajiTextBlock"
+                                       Foreground="#BE123C"
+                                       FontSize="13"
+                                       TextWrapping="Wrap"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- Alt Bilgi (Footer) - Arka plandaki yazıyı kapatıp yerel render etmek için -->
+                <Border VerticalAlignment="Bottom" 
+                        HorizontalAlignment="Center" 
+                        Margin="0,0,0,20" 
+                        Background="#020513" 
+                        Padding="20,2,20,2">
+                    <StackPanel>
+                        <TextBlock Text="© 2026 ZEYTECH Technology"
+                                   FontSize="11"
+                                   Foreground="#556479"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,0,0,4"/>
+                        <TextBlock Text="SMART QUESTIONS, BRILLIANT SOLUTIONS!"
+                                   FontSize="10"
+                                   FontWeight="SemiBold"
+                                   Foreground="#556479"
+                                   HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

@@ -1,0 +1,255 @@
+<Window Icon="pack://application:,,,/Assets/app_icon.png" x:Class="Zeytech.GelirGiderTakip.UI.Gorunumler.IslemFormu"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="Yeni İşlem"
+        Height="780" Width="620"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        PreviewKeyDown="Window_PreviewKeyDown">
+
+    <Border CornerRadius="20" Background="{DynamicResource WindowBackground}" BorderBrush="#94A3B8" BorderThickness="2" Margin="10">
+        <Border.Effect>
+            <DropShadowEffect Color="#000000" Opacity="0.30" BlurRadius="35" ShadowDepth="4"/>
+        </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Üst Header -->
+            <Border Grid.Row="0" CornerRadius="20,20,0,0" Padding="25,20">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#059669" Offset="0"/>
+                        <GradientStop Color="#0D9488" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal">
+                        <Border Background="#33ffffff" CornerRadius="10" Padding="8" Margin="0,0,15,0">
+                            <materialDesign:PackIcon x:Name="BaslikIcon" Kind="PlusBoxOutline" Width="28" Height="28" Foreground="White" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock x:Name="BaslikTextBlock" Text="Yeni İşlem" FontSize="20" FontWeight="ExtraBold" Foreground="White"/>
+                            <TextBlock Text="Gelir, gider veya transfer işlemlerini kaydedin." FontSize="12" Foreground="#D1FAE5" Margin="0,2,0,0" Opacity="0.9"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-5,-5,0">
+                        <Button Style="{StaticResource MaterialDesignIconButton}" Click="TamEkranButonu_Click" ToolTip="Tam Ekran" Foreground="White" Margin="0,0,5,0">
+                            <materialDesign:PackIcon Kind="WindowMaximize" Width="24" Height="24"/>
+                        </Button>
+                        <Button Style="{StaticResource MaterialDesignIconButton}" Click="IptalButonu_Click" ToolTip="Kapat" Foreground="White">
+                            <materialDesign:PackIcon Kind="Close" Width="24" Height="24"/>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Form İçeriği -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="25,20">
+                <StackPanel>
+                    
+                    <TextBlock Text="İşlem Türü" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}" Margin="0,0,0,10"/>
+                    
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,25">
+                        <RadioButton x:Name="GelirRadioButton"
+                                    Content="Gelir"
+                                    FontSize="15"
+                                    Margin="0,0,30,0"
+                                    IsChecked="True"
+                                    Checked="IslemTuru_Changed"
+                                    Style="{StaticResource MaterialDesignRadioButton}">
+                            <RadioButton.Foreground>
+                                <SolidColorBrush Color="#10B981"/>
+                            </RadioButton.Foreground>
+                        </RadioButton>
+                        
+                        <RadioButton x:Name="GiderRadioButton"
+                                    Content="Gider"
+                                    FontSize="15"
+                                    Margin="0,0,30,0"
+                                    Checked="IslemTuru_Changed"
+                                    Style="{StaticResource MaterialDesignRadioButton}">
+                            <RadioButton.Foreground>
+                                <SolidColorBrush Color="#EF4444"/>
+                            </RadioButton.Foreground>
+                        </RadioButton>
+
+                        <RadioButton x:Name="TransferRadioButton"
+                                    Content="Transfer"
+                                    FontSize="15"
+                                    Checked="IslemTuru_Changed"
+                                    Style="{StaticResource MaterialDesignRadioButton}">
+                            <RadioButton.Foreground>
+                                <SolidColorBrush Color="#F59E0B"/>
+                            </RadioButton.Foreground>
+                        </RadioButton>
+                    </StackPanel>
+
+                    <!-- Kategori -->
+                    <Grid Margin="0,0,0,20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <materialDesign:PackIcon Kind="Shape" Width="24" Height="24" Foreground="{DynamicResource PrimaryMain}" VerticalAlignment="Center" Margin="0,0,15,0"/>
+                        <ComboBox x:Name="KategoriComboBox" Grid.Column="1"
+                                 materialDesign:HintAssist.Hint="Kategori"
+                                 Style="{StaticResource MaterialDesignFloatingHintComboBox}"
+                                 FontSize="15" Padding="0,5"
+                                 DisplayMemberPath="Ad" SelectedValuePath="Id" IsEditable="True"/>
+                    </Grid>
+
+                    <!-- Kasa -->
+                    <Grid Margin="0,0,0,20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <materialDesign:PackIcon Kind="Bank" Width="24" Height="24" Foreground="{DynamicResource PrimaryMain}" VerticalAlignment="Center" Margin="0,0,15,0"/>
+                        <ComboBox x:Name="KasaComboBox" Grid.Column="1"
+                                 materialDesign:HintAssist.Hint="Kasa / Hesap"
+                                 Style="{StaticResource MaterialDesignFloatingHintComboBox}"
+                                 FontSize="15" Padding="0,5"
+                                 DisplayMemberPath="Ad" SelectedValuePath="Id" SelectionChanged="KasaComboBox_SelectionChanged"/>
+                    </Grid>
+
+                    <!-- Hedef Kasa (Sadece Transfer) -->
+                    <StackPanel x:Name="HedefKasaPanel" Visibility="Collapsed" Margin="0,0,0,20">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <materialDesign:PackIcon Kind="BankPlus" Width="24" Height="24" Foreground="{DynamicResource PrimaryMain}" VerticalAlignment="Center" Margin="0,0,15,0"/>
+                            <ComboBox x:Name="HedefKasaComboBox" Grid.Column="1"
+                                     materialDesign:HintAssist.Hint="Hedef Kasa"
+                                     Style="{StaticResource MaterialDesignFloatingHintComboBox}"
+                                     FontSize="15" Padding="0,5"
+                                     DisplayMemberPath="Ad" SelectedValuePath="Id"/>
+                        </Grid>
+                    </StackPanel>
+
+                    <!-- Para Birimi ve Tutar -->
+                    <Grid Margin="0,0,0,20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="15"/>
+                            <ColumnDefinition Width="2*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Grid Grid.Column="0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <materialDesign:PackIcon Kind="CurrencyEur" Width="20" Height="20" Foreground="{DynamicResource PrimaryMain}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <ComboBox x:Name="ParaBirimiComboBox" Grid.Column="1"
+                                     materialDesign:HintAssist.Hint="Para Birimi"
+                                     Style="{StaticResource MaterialDesignFloatingHintComboBox}"
+                                     FontSize="15" Padding="0,5"
+                                     DisplayMemberPath="Kod" SelectedValuePath="Id" SelectionChanged="ParaBirimiComboBox_SelectionChanged"/>
+                        </Grid>
+
+                        <Grid Grid.Column="2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <materialDesign:PackIcon Kind="CashMultiple" Width="20" Height="20" Foreground="{DynamicResource PrimaryMain}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <TextBox x:Name="TutarTextBox" Grid.Column="1"
+                                     materialDesign:HintAssist.Hint="Tutar"
+                                     Style="{StaticResource MaterialDesignFloatingHintTextBox}"
+                                     FontSize="15" Padding="0,5" TextAlignment="Right" PreviewTextInput="TutarTextBox_PreviewTextInput"/>
+                        </Grid>
+                    </Grid>
+
+
+
+                    <!-- Döviz Kuru Bilgisi -->
+                    <TextBlock x:Name="KurBilgisiTextBlock" FontSize="12" Foreground="#757575" Margin="39,-15,0,15" Visibility="Collapsed"/>
+
+                    <!-- Tarih -->
+                    <Grid Margin="0,0,0,20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <materialDesign:PackIcon Kind="CalendarCheck" Width="24" Height="24" Foreground="{DynamicResource PrimaryMain}" VerticalAlignment="Center" Margin="0,0,15,0"/>
+                        <DatePicker x:Name="IslemTarihiDatePicker" Grid.Column="1"
+                                   materialDesign:HintAssist.Hint="İşlem Tarihi"
+                                   Style="{StaticResource MaterialDesignFloatingHintDatePicker}"
+                                   FontSize="15" Padding="0,5"
+                                   SelectedDate="{Binding RelativeSource={RelativeSource Self}, Path=Tag, Mode=OneTime}"/>
+                    </Grid>
+
+                    <!-- Açıklama ve Zenginleştir Butonu -->
+                    <Grid Margin="0,0,0,5">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <Button Grid.Column="1"
+                                x:Name="ZenginlestirButonu"
+                                Style="{StaticResource MaterialDesignOutlinedButton}"
+                                Height="28" Padding="8,0" BorderBrush="#9C27B0" Foreground="#9C27B0"
+                                Click="ZenginlestirButonu_Click"
+                                ToolTip="Karmaşık açıklamayı yapay zeka ile düzelt, kategori ve logo bul">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="AutoFix" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                <TextBlock Text="Zenginleştir" FontSize="11" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+                    
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <materialDesign:PackIcon Kind="TextSubject" Width="24" Height="24" Foreground="{DynamicResource PrimaryMain}" VerticalAlignment="Top" Margin="0,10,15,0"/>
+                        <TextBox x:Name="AciklamaTextBox" Grid.Column="1"
+                                Style="{StaticResource MaterialDesignFloatingHintTextBox}"
+                                materialDesign:HintAssist.Hint="İşlem detayları (Opsiyonel)"
+                                FontSize="15" Padding="0,5"
+                                MinLines="3" MaxLines="5" TextWrapping="Wrap"
+                                VerticalScrollBarVisibility="Auto" AcceptsReturn="True"/>
+                    </Grid>
+
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Alt Butonlar -->
+            <Border Grid.Row="2" Background="#F8FAFC" CornerRadius="0,0,20,20" Padding="25,15" BorderThickness="0,1,0,0" BorderBrush="#E2E8F0">
+                <StackPanel>
+                    <TextBlock x:Name="HataMesajiTextBlock" Foreground="#EF4444" FontSize="13" TextWrapping="Wrap" Margin="0,0,0,10" Visibility="Collapsed" HorizontalAlignment="Center"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="15"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Button Grid.Column="0" Content="İPTAL" Click="IptalButonu_Click" Style="{StaticResource MaterialDesignOutlinedButton}" Height="42" Foreground="#64748B" BorderBrush="#CBD5E1"/>
+                        <Button Grid.Column="2" x:Name="KaydetButonu" Content="KAYDET" Click="KaydetButonu_Click" Style="{StaticResource MaterialDesignRaisedButton}" Height="42" Background="#0F172A" BorderBrush="#0F172A" Foreground="White"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Border>
+</Window>
+
+

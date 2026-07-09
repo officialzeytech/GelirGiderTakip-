@@ -1,0 +1,29 @@
+# Build
+bin/
+obj/
+Publish/
+
+# IDE
+.vs/
+*.user
+*.suo
+
+# Veritabanı ve kullanıcı verileri
+*.db
+*.db-shm
+*.db-wal
+
+# Loglar
+logs/
+*.log
+
+# Gizli anahtarlar
+**/Assets/credentials.json
+cloud_backup.cfg
+
+# NuGet
+packages/
+
+# OS
+Thumbs.db
+Desktop.ini

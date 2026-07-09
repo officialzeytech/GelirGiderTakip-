@@ -1,0 +1,267 @@
+<Window WindowState="Normal" Icon="pack://application:,,,/Assets/app_icon.png" x:Class="Zeytech.GelirGiderTakip.UI.Gorunumler.RaporlarPenceresi"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="Raporlar" Height="750" Width="1100"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        MouseLeftButtonDown="Window_MouseDown">
+
+    <Window.Resources>
+        <Style x:Key="RaporKartStyle" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource CardBackground}"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="30"/>
+            <Setter Property="Margin" Value="15"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect Color="#000000" Opacity="0.1" BlurRadius="15" ShadowDepth="2"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border CornerRadius="20" Background="{DynamicResource WindowBackground}" BorderBrush="#E2E8F0" BorderThickness="1" Margin="10">
+        <Border.Effect>
+            <DropShadowEffect Color="#000000" Opacity="0.15" BlurRadius="30" ShadowDepth="5"/>
+        </Border.Effect>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Üst Header -->
+            <Border Grid.Row="0" CornerRadius="20,20,0,0" Padding="30,20">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#E11D48" Offset="0"/> <!-- Rose -->
+                        <GradientStop Color="#EA580C" Offset="1"/> <!-- Orange -->
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <StackPanel Grid.Column="0" Orientation="Horizontal">
+                        <Border Background="#33ffffff" CornerRadius="12" Padding="12" Margin="0,0,20,0">
+                            <materialDesign:PackIcon Kind="FileChart" Width="36" Height="36" Foreground="White" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Raporlar ve Analizler" FontSize="28" FontWeight="ExtraBold" Foreground="White"/>
+                            <TextBlock Text="Finansal verilerinizi detaylı raporlar halinde PDF veya Excel olarak oluşturun." FontSize="14" Foreground="#FFEDD5" Margin="0,5,0,0" Opacity="0.9"/>
+                        </StackPanel>
+                    </StackPanel>
+                    
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top" Margin="0,-10,-10,0">
+                        <Button Style="{StaticResource MaterialDesignIconButton}" Click="MaximizeRestore_Click" ToolTip="Tam Ekran / Küçült" Foreground="White">
+                            <materialDesign:PackIcon x:Name="MaximizeIcon" Kind="Fullscreen" Width="22" Height="22"/>
+                        </Button>
+                        <Button Style="{StaticResource MaterialDesignIconButton}" Click="GeriButonu_Click" ToolTip="Kapat" Foreground="White">
+                            <materialDesign:PackIcon Kind="Close" Width="24" Height="24"/>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+        <!-- Ana İçerik -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="30,20">
+                
+                <!-- Açıklama -->
+                <TextBlock Text="Finansal raporlarınızı PDF veya Excel formatında oluşturun"
+                          FontSize="16"
+                          Foreground="{DynamicResource TextSecondary}"
+                          TextAlignment="Center"
+                          Margin="0,0,0,30"/>
+
+                <!-- Filtre Bölümü -->
+                <Border Background="{DynamicResource CardBackground}" CornerRadius="10" Padding="25" Margin="0,0,0,30">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#000000" Opacity="0.1" BlurRadius="10" ShadowDepth="2"/>
+                    </Border.Effect>
+                    
+                    <StackPanel>
+                        <TextBlock Text="Rapor Ayarları"
+                                  FontSize="18"
+                                  FontWeight="SemiBold"
+                                  Margin="0,0,0,20"/>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="20"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Başlangıç Tarihi -->
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Başlangıç Tarihi" 
+                                          FontSize="14" 
+                                          FontWeight="SemiBold" 
+                                          Margin="0,0,0,8"/>
+                                <DatePicker x:Name="BaslangicTarihiDatePicker"
+                                           FontSize="16"/>
+                            </StackPanel>
+
+                            <!-- Bitiş Tarihi -->
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Bitiş Tarihi" 
+                                          FontSize="14" 
+                                          FontWeight="SemiBold" 
+                                          Margin="0,0,0,8"/>
+                                <DatePicker x:Name="BitisTarihiDatePicker"
+                                           FontSize="16"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Hızlı Tarih Butonları -->
+                        <TextBlock Text="Hızlı Seçim"
+                                  FontSize="14"
+                                  FontWeight="SemiBold"
+                                  Margin="0,20,0,10"/>
+                        
+                        <StackPanel Orientation="Horizontal">
+                            <Button Content="Bu Ay"
+                                   Click="BuAyButonu_Click"
+                                   Margin="0,0,10,0"
+                                   Style="{StaticResource MaterialDesignOutlinedButton}"/>
+                            <Button Content="Geçen Ay"
+                                   Click="GecenAyButonu_Click"
+                                   Margin="0,0,10,0"
+                                   Style="{StaticResource MaterialDesignOutlinedButton}"/>
+                            <Button Content="Bu Yıl"
+                                   Click="BuYilButonu_Click"
+                                   Margin="0,0,10,0"
+                                   Style="{StaticResource MaterialDesignOutlinedButton}"/>
+                            <Button Content="Tümü"
+                                   Click="TumuButonu_Click"
+                                   Style="{StaticResource MaterialDesignOutlinedButton}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Rapor Tipi Seçimi -->
+                <TextBlock Text="Rapor Formatı Seçin"
+                          FontSize="18"
+                          FontWeight="SemiBold"
+                          Margin="0,0,0,20"/>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- HTML Kurumsal Rapor -->
+                    <Border Grid.Column="0" 
+                            Style="{StaticResource RaporKartStyle}"
+                            MouseDown="HtmlRaporKart_Click">
+                        <StackPanel HorizontalAlignment="Center">
+                            <materialDesign:PackIcon Kind="LanguageHtml5" 
+                                                     Width="80" Height="80"
+                                                     Foreground="#E53935"
+                                                     HorizontalAlignment="Center"
+                                                     Margin="0,0,0,15"/>
+                            <TextBlock Text="HTML Raporu"
+                                       FontSize="20"
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource TextPrimary}"
+                                       TextAlignment="Center"
+                                       Margin="0,0,0,10"/>
+                            <TextBlock Text="Kurumsal, logolu ve yazdırılabilir HTML formatında rapor oluşturun"
+                                       FontSize="14"
+                                       Foreground="{DynamicResource TextSecondary}"
+                                       TextAlignment="Center"
+                                       TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Excel Raporu -->
+                    <Border Grid.Column="1" 
+                            Style="{StaticResource RaporKartStyle}"
+                            MouseDown="ExcelRaporKart_Click">
+                        <StackPanel HorizontalAlignment="Center">
+                            <materialDesign:PackIcon Kind="FileExcelBox" 
+                                                     Width="80" Height="80"
+                                                     Foreground="#4CAF50"
+                                                     HorizontalAlignment="Center"
+                                                     Margin="0,0,0,15"/>
+                            <TextBlock Text="Excel Raporu"
+                                       FontSize="20"
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource TextPrimary}"
+                                       TextAlignment="Center"
+                                       Margin="0,0,0,10"/>
+                            <TextBlock Text="Detaylı Excel tablosu ile analiz yapın"
+                                       FontSize="14"
+                                       Foreground="{DynamicResource TextSecondary}"
+                                       TextAlignment="Center"
+                                       TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- WhatsApp Raporu -->
+                    <Border Grid.Column="2" 
+                            Style="{StaticResource RaporKartStyle}"
+                            MouseDown="WhatsappRaporKart_Click">
+                        <StackPanel HorizontalAlignment="Center">
+                            <materialDesign:PackIcon Kind="Whatsapp" 
+                                                     Width="80" Height="80"
+                                                     Foreground="#25D366"
+                                                     HorizontalAlignment="Center"
+                                                     Margin="0,0,0,15"/>
+                            <TextBlock Text="WhatsApp Özet"
+                                       FontSize="20"
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource TextPrimary}"
+                                       TextAlignment="Center"
+                                       Margin="0,0,0,10"/>
+                            <TextBlock Text="Rapor özetini WhatsApp üzerinden hızlıca gönderin"
+                                       FontSize="14"
+                                       Foreground="{DynamicResource TextSecondary}"
+                                       TextAlignment="Center"
+                                       TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+
+                <!-- Bilgi -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,30,0,0">
+                    <materialDesign:PackIcon Kind="FolderOpen" Width="18" Height="18"
+                                            Foreground="#64748B" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <TextBlock Text="Raporlar Belgelerim klasörüne kaydedilecektir"
+                              FontSize="14"
+                              Foreground="#64748B"
+                              VerticalAlignment="Center"/>
+                </StackPanel>
+
+                          
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Yükleniyor Katmanı (Loading Overlay) -->
+        <Border x:Name="YukleniyorKatmani" Background="#BB121212" Grid.RowSpan="2" Visibility="Collapsed" Panel.ZIndex="100">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                <ProgressBar Style="{StaticResource MaterialDesignCircularProgressBar}" 
+                             Width="80" Height="80" 
+                             IsIndeterminate="True" 
+                             Foreground="{DynamicResource PrimaryLight}"
+                             HorizontalAlignment="Center"
+                             VerticalAlignment="Center"/>
+                <TextBlock x:Name="YukleniyorMetni" Text="Rapor Oluşturuluyor..." 
+                           FontSize="20" FontWeight="Bold" Foreground="{DynamicResource PrimaryLight}" Margin="0,20,0,0"
+                           TextAlignment="Center"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Border>
+</Window>
+
+
+

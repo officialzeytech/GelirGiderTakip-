@@ -1,0 +1,203 @@
+<Window WindowState="Normal" Icon="pack://application:,,,/Assets/app_icon.png" x:Class="Zeytech.GelirGiderTakip.UI.Gorunumler.WidgetAyarlariPenceresi"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="Finansal Kokpit Özelleştirme" Height="620" Width="860"
+        WindowStartupLocation="CenterOwner"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        MouseLeftButtonDown="Window_MouseDown">
+
+    <Border CornerRadius="16" Background="{DynamicResource WindowBackground}" BorderBrush="#6366F1" BorderThickness="2" Margin="10">
+        <Border.Effect>
+            <DropShadowEffect Color="#6366F1" Opacity="0.15" BlurRadius="25" ShadowDepth="0"/>
+        </Border.Effect>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Üst Başlık -->
+            <Border Grid.Row="0" CornerRadius="14,14,0,0" Padding="20,15" Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="0,0,0,1">
+                <Grid>
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon Kind="Tune" Width="24" Height="24" Foreground="#6366F1" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="Finansal Kokpit Özelleştirme Paneli" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Style="{StaticResource MaterialDesignIconButton}" Click="TamEkranButonu_Click" Width="30" Height="30" Padding="0" Margin="0,0,5,0">
+                            <materialDesign:PackIcon Kind="WindowMaximize" Width="20" Height="20" Foreground="#64748B"/>
+                        </Button>
+                        <Button Style="{StaticResource MaterialDesignIconButton}" Click="Iptal_Click" Width="30" Height="30" Padding="0">
+                            <materialDesign:PackIcon Kind="Close" Width="20" Height="20" Foreground="#EF4444"/>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- İçerik (2 Sütunlu Düzen) -->
+            <Grid Grid.Row="1" Margin="20,15">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="380"/>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- SOL SÜTUN: WIDGET SEÇİMLERİ -->
+                <Grid Grid.Column="0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Text="1. Görünmesini İstediğiniz Araçları Seçin" FontSize="13" FontWeight="Bold" Foreground="#4F46E5" Margin="0,0,0,8"/>
+                    
+                    <!-- Hızlı Seçim Butonları -->
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10">
+                        <Button Content="Tümünü Seç" Style="{StaticResource MaterialDesignOutlinedButton}" Height="28" FontSize="11" Margin="0,0,10,0" Padding="10,0" Click="TumunuSec_Click" BorderBrush="#6366F1" Foreground="#6366F1"/>
+                        <Button Content="Temizle" Style="{StaticResource MaterialDesignOutlinedButton}" Height="28" FontSize="11" Padding="10,0" Click="Temizle_Click" Foreground="#EF4444" BorderBrush="#EF4444"/>
+                    </StackPanel>
+
+                    <!-- Scroll edilebilir Checkbox'lar -->
+                    <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,5,0">
+                        <StackPanel>
+                            <!-- Varlıklar ve Kurlar -->
+                            <Border Background="#F8FAFC" CornerRadius="8" Padding="12" Margin="0,0,0,8" BorderBrush="#E2E8F0" BorderThickness="1">
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                        <materialDesign:PackIcon Kind="CashMultiple" Foreground="#3B82F6" Width="18" Height="18" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Nakit ve Canlı Kurlar" FontSize="12" FontWeight="Bold" Foreground="#1E293B" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <CheckBox x:Name="ChkAylikNakitAkisi" Content="Aylık Nakit Akışı (Grafik)" FontSize="13" Margin="0,2" Foreground="{DynamicResource TextPrimary}" Style="{StaticResource MaterialDesignCheckBox}" Checked="Checkbox_Changed" Unchecked="Checkbox_Changed"/>
+                                    <CheckBox x:Name="ChkKasaDurumlari" Content="Kasa Durumları (Bakiyeler)" FontSize="13" Margin="0,2" Foreground="{DynamicResource TextPrimary}" Style="{StaticResource MaterialDesignCheckBox}" Checked="Checkbox_Changed" Unchecked="Checkbox_Changed"/>
+                                    <CheckBox x:Name="ChkPiyasa" Content="Canlı Kurlar (Döviz &amp; Altın)" FontSize="13" Margin="0,2" Foreground="{DynamicResource TextPrimary}" Style="{StaticResource MaterialDesignCheckBox}" Checked="Checkbox_Changed" Unchecked="Checkbox_Changed"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Bütçe ve Hedefler -->
+                            <Border Background="#F8FAFC" CornerRadius="8" Padding="12" Margin="0,0,0,8" BorderBrush="#E2E8F0" BorderThickness="1">
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                        <materialDesign:PackIcon Kind="ChartPie" Foreground="#10B981" Width="18" Height="18" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Bütçe ve Hedef Analizleri" FontSize="12" FontWeight="Bold" Foreground="#1E293B" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <CheckBox x:Name="ChkHarcamaDagilimi" Content="Harcama Dağılımı (Kategoriler)" FontSize="13" Margin="0,2" Foreground="{DynamicResource TextPrimary}" Style="{StaticResource MaterialDesignCheckBox}" Checked="Checkbox_Changed" Unchecked="Checkbox_Changed"/>
+                                    <CheckBox x:Name="ChkButce" Content="Bütçe Durumu (Aylık Limitler)" FontSize="13" Margin="0,2" Foreground="{DynamicResource TextPrimary}" Style="{StaticResource MaterialDesignCheckBox}" Checked="Checkbox_Changed" Unchecked="Checkbox_Changed"/>
+                                    <CheckBox x:Name="ChkHedefler" Content="Birikim Hedefleri" FontSize="13" Margin="0,2" Foreground="{DynamicResource TextPrimary}" Style="{StaticResource MaterialDesignCheckBox}" Checked="Checkbox_Changed" Unchecked="Checkbox_Changed"/>
+                                    <CheckBox x:Name="ChkAnaliz" Content="Detaylı Tasarruf Analizi" FontSize="13" Margin="0,2" Foreground="{DynamicResource TextPrimary}" Style="{StaticResource MaterialDesignCheckBox}" Checked="Checkbox_Changed" Unchecked="Checkbox_Changed"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Planlar ve İşlemler -->
+                            <Border Background="#F8FAFC" CornerRadius="8" Padding="12" Margin="0,0,0,8" BorderBrush="#E2E8F0" BorderThickness="1">
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                        <materialDesign:PackIcon Kind="CalendarClock" Foreground="#8B5CF6" Width="18" Height="18" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Ödemeler ve İşlemler" FontSize="12" FontWeight="Bold" Foreground="#1E293B" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <CheckBox x:Name="ChkSonIslemler" Content="Son İşlemler (Son Hareketler)" FontSize="13" Margin="0,2" Foreground="{DynamicResource TextPrimary}" Style="{StaticResource MaterialDesignCheckBox}" Checked="Checkbox_Changed" Unchecked="Checkbox_Changed"/>
+                                    <CheckBox x:Name="ChkAbonelikler" Content="Abonelikler &amp; Düzenli Ödemeler" FontSize="13" Margin="0,2" Foreground="{DynamicResource TextPrimary}" Style="{StaticResource MaterialDesignCheckBox}" Checked="Checkbox_Changed" Unchecked="Checkbox_Changed"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Pratik Araçlar (YENİLER) -->
+                            <Border Background="#F8FAFC" CornerRadius="8" Padding="12" Margin="0,0,0,5" BorderBrush="#E2E8F0" BorderThickness="1">
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                        <materialDesign:PackIcon Kind="WidgetsOutline" Foreground="#F59E0B" Width="18" Height="18" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Kısayollar ve Pratik Araçlar" FontSize="12" FontWeight="Bold" Foreground="#1E293B" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <CheckBox x:Name="ChkHizliIslemler" Content="Hızlı İşlem Kısayolları" FontSize="13" Margin="0,2" Foreground="{DynamicResource TextPrimary}" Style="{StaticResource MaterialDesignCheckBox}" Checked="Checkbox_Changed" Unchecked="Checkbox_Changed"/>
+                                    <CheckBox x:Name="ChkHesapMakinesi" Content="Hesap Makinesi Widgetı" FontSize="13" Margin="0,2" Foreground="{DynamicResource TextPrimary}" Style="{StaticResource MaterialDesignCheckBox}" Checked="Checkbox_Changed" Unchecked="Checkbox_Changed"/>
+                                    <CheckBox x:Name="ChkExcelPdfAktarim" Content="Excel &amp; PDF Veri Aktarımı" FontSize="13" Margin="0,2" Foreground="{DynamicResource TextPrimary}" Style="{StaticResource MaterialDesignCheckBox}" Checked="Checkbox_Changed" Unchecked="Checkbox_Changed"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+
+                <!-- SAĞ SÜTUN: SIRALAMA VE BOYUTLANDIRMA -->
+                <Grid Grid.Column="2">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Text="2. Sıralama ve Boyutları Özelleştirin" FontSize="13" FontWeight="Bold" Foreground="#4F46E5" Margin="0,0,0,12"/>
+
+                    <!-- ListBox: Aktif widget'ların sıralanması -->
+                    <Border Grid.Row="1" Background="#F8FAFC" CornerRadius="10" BorderBrush="#E2E8F0" BorderThickness="1" Padding="5">
+                        <ListBox x:Name="LstActiveWidgets" HorizontalContentAlignment="Stretch" SelectionMode="Single" BorderThickness="0" Background="Transparent"
+                                 AllowDrop="True"
+                                 PreviewMouseLeftButtonDown="LstActiveWidgets_PreviewMouseLeftButtonDown"
+                                 MouseMove="LstActiveWidgets_MouseMove"
+                                 Drop="LstActiveWidgets_Drop">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="White" CornerRadius="8" Padding="10,6" Margin="2" BorderBrush="#E2E8F0" BorderThickness="1" Cursor="SizeAll">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <!-- Drag Grip İkonu -->
+                                            <materialDesign:PackIcon Grid.Column="0" Kind="Drag" Width="18" Height="18" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,0"/>
+
+                                            <!-- Widget Adı -->
+                                            <TextBlock Grid.Column="1" Text="{Binding Ad}" FontWeight="SemiBold" Foreground="#1E293B" VerticalAlignment="Center" FontSize="13"/>
+
+                                            <!-- İşlem Grubu: Boyut ve Yukarı/Aşağı -->
+                                            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                                <TextBlock Text="Boyut: " Foreground="#64748B" FontSize="11" VerticalAlignment="Center" Margin="5,0,2,0"/>
+                                                
+                                                <!-- Boyut Seçici -->
+                                                <ComboBox Width="90" Height="26" FontSize="11" 
+                                                          SelectedValuePath="Tag"
+                                                          SelectedValue="{Binding Boyut, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                          Margin="0,0,8,0" VerticalAlignment="Center">
+                                                    <ComboBoxItem Content="Normal (1x)" Tag="Normal"/>
+                                                    <ComboBoxItem Content="Geniş (2x)" Tag="Wide"/>
+                                                    <ComboBoxItem Content="Tam Boy (3x)" Tag="Full"/>
+                                                </ComboBox>
+
+                                                <!-- Reorder Butonları -->
+                                                <Button Style="{StaticResource MaterialDesignIconButton}" Width="24" Height="24" Padding="0" Click="BtnTasiYukari_Click" ToolTip="Yukarı Taşı">
+                                                    <materialDesign:PackIcon Kind="ChevronUp" Width="16" Height="16" Foreground="#4F46E5"/>
+                                                </Button>
+                                                <Button Style="{StaticResource MaterialDesignIconButton}" Width="24" Height="24" Padding="0" Click="BtnTasiAsagi_Click" ToolTip="Aşağı Taşı">
+                                                    <materialDesign:PackIcon Kind="ChevronDown" Width="16" Height="16" Foreground="#4F46E5"/>
+                                                </Button>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Border>
+
+                    <!-- Alt Açıklama -->
+                    <TextBlock Grid.Row="2" Text="* Finansal Kokpit'teki yerleşim seçtiğiniz sıralamaya göre soldan sağa ve yukarıdan aşağıya doğru şekillenir. Boyut ayarlarını kullanarak ekranınıza en uygun yerleşimi belirleyebilirsiniz." FontSize="11" Foreground="#64748B" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                </Grid>
+            </Grid>
+
+            <!-- Alt Butonlar -->
+            <Border Grid.Row="2" Background="#F8FAFC" CornerRadius="0,0,14,14" Padding="20,15" BorderBrush="#E2E8F0" BorderThickness="0,1,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="15"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <Button Grid.Column="0" Style="{StaticResource MaterialDesignOutlinedButton}" Content="İPTAL" Click="Iptal_Click" Foreground="#64748B" BorderBrush="#CBD5E1"/>
+                    <Button Grid.Column="2" Style="{StaticResource MaterialDesignRaisedButton}" Content="KAYDET VE KOKPİTİ GÜNCELLE" Click="Kaydet_Click" Background="#6366F1" BorderBrush="#6366F1" Foreground="White"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

@@ -1,0 +1,225 @@
+<Window WindowState="Normal" x:Class="Zeytech.GelirGiderTakip.UI.Gorunumler.GelismisAnalizler"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
+        Title="Gelişmiş Analizler" Height="800" Width="1200"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        MouseDown="Window_MouseDown">
+
+    <Border CornerRadius="20" Background="{DynamicResource WindowBackground}" BorderBrush="#E2E8F0" BorderThickness="1" Margin="10">
+        <Border.Effect>
+            <DropShadowEffect Color="#000000" Opacity="0.15" BlurRadius="30" ShadowDepth="5"/>
+        </Border.Effect>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Üst Header -->
+            <Border Grid.Row="0" CornerRadius="20,20,0,0" Padding="30,20">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#D946EF" Offset="0"/> <!-- Purple -->
+                        <GradientStop Color="#EC4899" Offset="1"/> <!-- Pink -->
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <StackPanel Grid.Column="0" Orientation="Horizontal">
+                        <Border Background="#33ffffff" CornerRadius="12" Padding="12" Margin="0,0,20,0">
+                            <materialDesign:PackIcon Kind="ChartArc" Width="36" Height="36" Foreground="White" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Gelişmiş Analizler" FontSize="28" FontWeight="ExtraBold" Foreground="White"/>
+                            <TextBlock Text="Yıllık gelir-gider dağılımlarını, tasarruf oranlarını ve trendlerinizi görselleştirin." FontSize="14" Foreground="#FCE7F3" Margin="0,5,0,0" Opacity="0.9"/>
+                        </StackPanel>
+                    </StackPanel>
+                    
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="Yıl Seçimi:" Foreground="White" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,10,0" FontSize="14"/>
+                        <ComboBox x:Name="YilComboBox" Width="100" SelectionChanged="YilComboBox_SelectionChanged" Foreground="White" Background="#11ffffff" Padding="8,4" BorderThickness="0" BorderBrush="Transparent"/>
+                        <Button Style="{StaticResource MaterialDesignIconButton}" Click="MaximizeRestore_Click" Margin="20,0,0,0" ToolTip="Tam Ekran / Küçült" Foreground="White">
+                            <materialDesign:PackIcon x:Name="MaximizeIcon" Kind="Fullscreen" Width="22" Height="22"/>
+                        </Button>
+                        <Button Style="{StaticResource MaterialDesignIconButton}" Click="KapatButonu_Click" Margin="10,0,0,0" ToolTip="Kapat" Foreground="White">
+                            <materialDesign:PackIcon Kind="Close" Width="24" Height="24"/>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Analiz İçeriği -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <Grid Margin="20">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/> <!-- KPI Kartları -->
+                    <RowDefinition Height="400"/>  <!-- Trend Grafiği -->
+                    <RowDefinition Height="400"/>  <!-- Kategori Pasta Grafikleri -->
+                    <RowDefinition Height="Auto"/> <!-- Aylık Özet Tablosu -->
+                </Grid.RowDefinitions>
+                
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- KPI Kartları -->
+                <Grid Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,0,20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Toplam Gelir -->
+                    <Border Grid.Column="0" Background="{DynamicResource CardBackground}" CornerRadius="12" Padding="15" Margin="0,0,10,0">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#000000" Opacity="0.05" BlurRadius="10" ShadowDepth="2"/>
+                        </Border.Effect>
+                        <StackPanel>
+                            <TextBlock Text="Toplam Gelir (Yıllık)" FontSize="13" Foreground="{DynamicResource TextSecondary}" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="TxtToplamGelir" Text="0,00 ₺" FontSize="24" FontWeight="Bold" Foreground="#4CAF50" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Toplam Gider -->
+                    <Border Grid.Column="1" Background="{DynamicResource CardBackground}" CornerRadius="12" Padding="15" Margin="10,0,10,0">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#000000" Opacity="0.05" BlurRadius="10" ShadowDepth="2"/>
+                        </Border.Effect>
+                        <StackPanel>
+                            <TextBlock Text="Toplam Gider (Yıllık)" FontSize="13" Foreground="{DynamicResource TextSecondary}" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="TxtToplamGider" Text="0,00 ₺" FontSize="24" FontWeight="Bold" Foreground="#FF9800" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Net Tasarruf -->
+                    <Border Grid.Column="2" Background="{DynamicResource CardBackground}" CornerRadius="12" Padding="15" Margin="10,0,10,0">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#000000" Opacity="0.05" BlurRadius="10" ShadowDepth="2"/>
+                        </Border.Effect>
+                        <StackPanel>
+                            <TextBlock Text="Net Tasarruf" FontSize="13" Foreground="{DynamicResource TextSecondary}" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="TxtNetTasarruf" Text="0,00 ₺" FontSize="24" FontWeight="Bold" Foreground="#2196F3" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Tasarruf Oranı -->
+                    <Border Grid.Column="3" Background="{DynamicResource CardBackground}" CornerRadius="12" Padding="15" Margin="10,0,0,0">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#000000" Opacity="0.05" BlurRadius="10" ShadowDepth="2"/>
+                        </Border.Effect>
+                        <StackPanel>
+                            <TextBlock Text="Tasarruf Oranı" FontSize="13" Foreground="{DynamicResource TextSecondary}" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="TxtTasarrufOrani" Text="%0.0" FontSize="24" FontWeight="Bold" Foreground="#9C27B0" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- Aylık Gelir/Gider Trendi (Çizgi Grafik) -->
+                <Border Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Background="{DynamicResource CardBackground}" CornerRadius="12" Padding="20" Margin="0,0,0,20">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#000000" Opacity="0.05" BlurRadius="10" ShadowDepth="2"/>
+                    </Border.Effect>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Text="Aylık Gelir ve Gider Trendi" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" Margin="0,0,0,15"/>
+                        <lvc:CartesianChart Grid.Row="1" x:Name="TrendGrafik" TooltipTextPaint="{x:Null}" TooltipBackgroundPaint="{x:Null}"/>
+                    </Grid>
+                </Border>
+
+                <!-- Kategori Dağılımı (Giderler) (Pasta Grafik) -->
+                <Border Grid.Row="2" Grid.Column="0" Background="{DynamicResource CardBackground}" CornerRadius="12" Padding="20" Margin="0,0,10,0">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#000000" Opacity="0.05" BlurRadius="10" ShadowDepth="2"/>
+                    </Border.Effect>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Text="Kategori Bazlı Gider Dağılımı" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" Margin="0,0,0,15"/>
+                        <lvc:PieChart Grid.Row="1" x:Name="GiderKategoriGrafik" LegendPosition="Right" TooltipTextPaint="{x:Null}" TooltipBackgroundPaint="{x:Null}"/>
+                    </Grid>
+                </Border>
+
+                <!-- Kategori Dağılımı (Gelirler) (Pasta Grafik) -->
+                <Border Grid.Row="2" Grid.Column="1" Background="{DynamicResource CardBackground}" CornerRadius="12" Padding="20" Margin="10,0,0,0">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#000000" Opacity="0.05" BlurRadius="10" ShadowDepth="2"/>
+                    </Border.Effect>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Text="Kategori Bazlı Gelir Dağılımı" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" Margin="0,0,0,15"/>
+                        <lvc:PieChart Grid.Row="1" x:Name="GelirKategoriGrafik" LegendPosition="Right" TooltipTextPaint="{x:Null}" TooltipBackgroundPaint="{x:Null}"/>
+                    </Grid>
+                </Border>
+
+                <!-- Aylık Detay Tablosu -->
+                <Border Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Background="{DynamicResource CardBackground}" CornerRadius="12" Padding="20" Margin="0,20,0,0">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#000000" Opacity="0.05" BlurRadius="10" ShadowDepth="2"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <TextBlock Text="Aylık Finansal Özet Tablosu" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" Margin="0,0,0,15"/>
+                        <DataGrid x:Name="AylikOzetGrid" AutoGenerateColumns="False" IsReadOnly="True" Background="Transparent" BorderThickness="0" RowHeaderWidth="0" GridLinesVisibility="None" Foreground="{DynamicResource TextPrimary}">
+                            <DataGrid.Resources>
+                                <Style TargetType="DataGridColumnHeader">
+                                    <Setter Property="Background" Value="Transparent"/>
+                                    <Setter Property="Foreground" Value="{DynamicResource TextSecondary}"/>
+                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                    <Setter Property="Padding" Value="10,8"/>
+                                    <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                                    <Setter Property="BorderBrush" Value="{DynamicResource SeparatorColor}"/>
+                                </Style>
+                                <Style TargetType="DataGridCell">
+                                    <Setter Property="Padding" Value="10,12"/>
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="DataGridCell">
+                                                <Border Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}">
+                                                    <ContentPresenter VerticalAlignment="Center"/>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </DataGrid.Resources>
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Ay" Binding="{Binding AyAdi}" Width="*"/>
+                                <DataGridTextColumn Header="Gelir" Binding="{Binding GelirGosterim}" Width="*"/>
+                                <DataGridTextColumn Header="Gider" Binding="{Binding GiderGosterim}" Width="*"/>
+                                <DataGridTextColumn Header="Net Tasarruf" Binding="{Binding TasarrufGosterim}" Width="*"/>
+                                <DataGridTextColumn Header="Tasarruf Oranı" Binding="{Binding OranGosterim}" Width="*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </ScrollViewer>
+
+        <!-- Yükleniyor Ekranı -->
+        <Border x:Name="YukleniyorKatmani" Grid.Row="0" Grid.RowSpan="2" Background="#80000000" Visibility="Collapsed" Panel.ZIndex="100">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                <ProgressBar Style="{StaticResource MaterialDesignCircularProgressBar}" Value="0" IsIndeterminate="True" Width="60" Height="60" Foreground="{DynamicResource PrimaryMain}"/>
+                <TextBlock Text="Veriler Hesaplanıyor..." Foreground="White" FontSize="18" FontWeight="SemiBold" Margin="0,20,0,0" TextAlignment="Center"/>
+            </StackPanel>
+        </Border>
+
+            </Grid>
+    </Border>
+</Window>

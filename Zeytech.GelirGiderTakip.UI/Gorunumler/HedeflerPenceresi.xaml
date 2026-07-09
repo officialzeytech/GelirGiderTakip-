@@ -1,0 +1,160 @@
+<Window WindowState="Maximized" Icon="pack://application:,,,/Assets/app_icon.png" x:Class="Zeytech.GelirGiderTakip.UI.Gorunumler.HedeflerPenceresi"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="Finansal Hedefler"
+        Height="700" Width="1000"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        MouseLeftButtonDown="Window_MouseLeftButtonDown">
+
+    <Border CornerRadius="0" Background="{DynamicResource WindowBackground}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="70"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+        <!-- Üst Bar -->
+        <Border Grid.Row="0" Background="{DynamicResource CardBackground}" BorderBrush="{DynamicResource CardBorder}" BorderThickness="0,0,0,1">
+            <Grid Margin="20,0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Style="{StaticResource MaterialDesignIconButton}"
+                            Click="GeriButonu_Click"
+                            Foreground="{DynamicResource TextSecondary}"
+                            ToolTip="Geri">
+                        <materialDesign:PackIcon Kind="ArrowLeft" Width="28" Height="28"/>
+                    </Button>
+                    <TextBlock Text="Finansal Hedefler"
+                              FontSize="24"
+                              FontWeight="Bold"
+                              Foreground="{DynamicResource TextPrimary}"
+                              VerticalAlignment="Center"
+                              Margin="15,0,0,0"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <!-- Tam Ekran Butonu -->
+                    <Button Style="{StaticResource MaterialDesignIconButton}"
+                            Click="MaximizeRestore_Click"
+                            Foreground="{DynamicResource TextSecondary}"
+                            ToolTip="Tam Ekran / Küçült"
+                            Margin="0,0,8,0">
+                        <materialDesign:PackIcon x:Name="MaximizeIcon" Kind="Fullscreen" Width="22" Height="22"/>
+                    </Button>
+
+                    <Button Content="YENİ HEDEF"
+                            FontWeight="SemiBold"
+                            Click="YeniHedefButonu_Click"
+                            Style="{StaticResource MaterialDesignRaisedButton}"
+                            Background="{DynamicResource PrimaryMain}"
+                            Foreground="{DynamicResource TextPrimary}">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="5"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- İçerik - ScrollViewer doğrudan WrapPanel'i sargıyor -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <Grid Margin="30,20">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <ItemsControl x:Name="HedeflerItemsControl" Grid.Row="0">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <!-- VirtualizingStackPanel yerine WrapPanel - ama ScrollViewer dışarda sarıyor -->
+                            <WrapPanel Orientation="Horizontal"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="{DynamicResource CardBackground}" CornerRadius="10" Padding="20" Margin="0,0,20,20" Width="300">
+                                <Border.Effect>
+                                    <DropShadowEffect Color="#000000" Opacity="0.3" BlurRadius="10" ShadowDepth="2"/>
+                                </Border.Effect>
+
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+
+                                    <!-- Başlık ve İşlemler -->
+                                    <Grid Grid.Row="0" Margin="0,0,0,15">
+                                        <TextBlock Text="{Binding Ad}" FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap" Margin="0,0,70,0"/>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+                                            <Button Style="{StaticResource MaterialDesignIconButton}" Width="30" Height="30" ToolTip="Düzenle" Click="DuzenleButonu_Click" Tag="{Binding HedefId}">
+                                                <materialDesign:PackIcon Kind="Pencil" Width="16" Height="16" Foreground="#1976D2"/>
+                                            </Button>
+                                            <Button Style="{StaticResource MaterialDesignIconButton}" Width="30" Height="30" ToolTip="Sil" Click="SilButonu_Click" Tag="{Binding HedefId}">
+                                                <materialDesign:PackIcon Kind="Delete" Width="16" Height="16" Foreground="#F44336"/>
+                                            </Button>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <!-- Dairesel Progress -->
+                                    <Grid Grid.Row="1" HorizontalAlignment="Center" Margin="0,10,0,20">
+                                        <ProgressBar Style="{StaticResource MaterialDesignCircularProgressBar}"
+                                                     Value="{Binding Yuzde}"
+                                                     Maximum="100" Minimum="0"
+                                                     Width="120" Height="120"
+                                                     Foreground="{Binding DurumRenk}"/>
+                                        
+                                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                            <TextBlock Text="{Binding YuzdeStr}" FontSize="24" FontWeight="Bold" Foreground="{Binding DurumRenk}" HorizontalAlignment="Center"/>
+                                            <TextBlock Text="Tamamlandı" FontSize="11" Foreground="{DynamicResource TextSecondary}" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <!-- Tutarlar -->
+                                    <Grid Grid.Row="2" Margin="0,0,0,15">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="Biriken" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                                            <TextBlock Text="{Binding BirikenTutarStr}" FontSize="16" FontWeight="Bold" Foreground="#4CAF50"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" HorizontalAlignment="Right">
+                                            <TextBlock Text="Hedef" FontSize="12" Foreground="{DynamicResource TextSecondary}" HorizontalAlignment="Right"/>
+                                            <TextBlock Text="{Binding HedefTutarStr}" FontSize="16" FontWeight="Bold" Foreground="#1976D2" HorizontalAlignment="Right"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <!-- Kalan Süre -->
+                                    <Border Grid.Row="3" Background="#F5F5F5" CornerRadius="5" Padding="10,5">
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                            <materialDesign:PackIcon Kind="CalendarClock" Width="16" Height="16" Foreground="#757575" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                            <TextBlock Text="{Binding KalanSureStr}" FontSize="13" Foreground="#424242" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <TextBlock x:Name="BosListeMesajiTextBlock"
+                          Grid.Row="1"
+                          Text="Henüz finansal hedef bulunmuyor. Yeni eklemek için 'YENİ HEDEF' butonuna tıklayın."
+                          FontSize="16"
+                          Foreground="#9E9E9E"
+                          TextAlignment="Center"
+                          Margin="0,50,0,0"
+                          Visibility="Collapsed"/>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+    </Border>
+</Window>

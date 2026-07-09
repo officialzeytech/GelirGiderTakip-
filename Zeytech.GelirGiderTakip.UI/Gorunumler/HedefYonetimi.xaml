@@ -1,0 +1,430 @@
+<Window x:Class="Zeytech.GelirGiderTakip.UI.Gorunumler.HedefYonetimi"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:yardimcilar="clr-namespace:Zeytech.GelirGiderTakip.UI.Yardimcilar"
+        Title="Birikim Hedefleri" Height="750" Width="1100"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        MouseDown="Window_MouseDown">
+
+    <Window.Resources>
+        <yardimcilar:ResimYoluCevirici x:Key="ResimYoluCevirici" />
+        <BooleanToVisibilityConverter x:Key="BoolToVisConverter" />
+        <Style x:Key="EmojiRadioButtonStyle" TargetType="RadioButton">
+            <Setter Property="GroupName" Value="EmojiGroup"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Border" Width="48" Height="48" CornerRadius="16" Margin="4" 
+                                Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="2" Cursor="Hand">
+                            <Border.Effect>
+                                <DropShadowEffect Color="#000000" Opacity="0.05" BlurRadius="5" ShadowDepth="2"/>
+                            </Border.Effect>
+                            <Grid>
+                                <TextBlock Text="{TemplateBinding Content}" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+                                    <TextBlock.RenderTransform>
+                                        <ScaleTransform x:Name="ScaleTrans" ScaleX="1" ScaleY="1"/>
+                                    </TextBlock.RenderTransform>
+                                </TextBlock>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Border" Property="Background" Value="#FFFFFF"/>
+                                <Setter TargetName="Border" Property="BorderBrush" Value="#CBD5E1"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Border" Property="Background" Value="#EEF2FF"/>
+                                <Setter TargetName="Border" Property="BorderBrush" Value="#4F46E5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <!-- Ana Arka Plan Border -->
+    <Border CornerRadius="20" Background="{DynamicResource WindowBackground}" BorderBrush="#E2E8F0" BorderThickness="1" Margin="10">
+        <Border.Effect>
+            <DropShadowEffect Color="#000000" Opacity="0.15" BlurRadius="30" ShadowDepth="5"/>
+        </Border.Effect>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Üst Header Alanı -->
+            <Border Grid.Row="0" CornerRadius="20,20,0,0" Padding="30,20">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#4F46E5" Offset="0"/>
+                        <GradientStop Color="#7C3AED" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <StackPanel Grid.Column="0" Orientation="Horizontal">
+                        <Border Background="#33ffffff" CornerRadius="12" Padding="12" Margin="0,0,20,0">
+                            <materialDesign:PackIcon Kind="TargetArrow" Width="36" Height="36" Foreground="White" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Hedefleriniz &amp; Hayalleriniz" FontSize="28" FontWeight="ExtraBold" Foreground="White"/>
+                            <TextBlock Text="Hedeflerinize ulaşmak için motive kalın ve birikimlerinizi takip edin." FontSize="14" Foreground="#E0E7FF" Margin="0,5,0,0" Opacity="0.9"/>
+                        </StackPanel>
+                    </StackPanel>
+                    
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top" Margin="0,-10,-10,0">
+                        <Button Style="{StaticResource MaterialDesignIconButton}" Click="MaximizeRestore_Click" ToolTip="Tam Ekran / Küçült" Foreground="White">
+                            <materialDesign:PackIcon x:Name="MaximizeIcon" Kind="Fullscreen" Width="22" Height="22"/>
+                        </Button>
+                        <Button Style="{StaticResource MaterialDesignIconButton}" Click="Kapat_Click" ToolTip="Kapat" Foreground="White">
+                            <materialDesign:PackIcon Kind="Close" Width="24" Height="24"/>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- İçerik Alanı (Çift Pane Layout) -->
+            <Grid Grid.Row="1" Margin="30">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="3.5*"/>
+                    <ColumnDefinition Width="30"/>
+                    <ColumnDefinition Width="6.5*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Sol Pane: Yeni Hedef Ekle -->
+                <Border Grid.Column="0" Background="{DynamicResource CardBackground}" CornerRadius="16" BorderBrush="#E2E8F0" BorderThickness="1">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#000000" Opacity="0.08" BlurRadius="20" ShadowDepth="2"/>
+                    </Border.Effect>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="25">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,25">
+                                <materialDesign:PackIcon Kind="PlusCircleOutline" Width="24" Height="24" Foreground="#4F46E5" VerticalAlignment="Center"/>
+                                <TextBlock Text="Yeni Hedef Ekle" FontSize="20" FontWeight="SemiBold" Margin="10,0,0,0" Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            
+                            <!-- Hedef Adı -->
+                            <TextBox x:Name="AdTextBox" Style="{StaticResource MaterialDesignOutlinedTextBox}" Margin="0,0,0,25" FontSize="16"
+                                     materialDesign:HintAssist.Hint="Hedef Adı (Örn: Yeni Bilgisayar)" materialDesign:HintAssist.IsFloating="True" 
+                                     materialDesign:TextFieldAssist.HasClearButton="True" Padding="15"/>
+
+                            <!-- Hedef Emojisi -->
+                            <TextBlock Text="Hedef Görseli Seç" FontSize="14" Foreground="#64748B" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                            <Border Background="#F1F5F9" CornerRadius="16" BorderBrush="#E2E8F0" BorderThickness="1" Padding="10" Margin="0,0,0,25">
+                                <WrapPanel x:Name="EmojiWrapPanel" HorizontalAlignment="Center">
+                                    <RadioButton Style="{StaticResource EmojiRadioButtonStyle}" Content="🎯" IsChecked="True"/>
+                                    <RadioButton Style="{StaticResource EmojiRadioButtonStyle}" Content="🚗"/>
+                                    <RadioButton Style="{StaticResource EmojiRadioButtonStyle}" Content="🏠"/>
+                                    <RadioButton Style="{StaticResource EmojiRadioButtonStyle}" Content="✈️"/>
+                                    <RadioButton Style="{StaticResource EmojiRadioButtonStyle}" Content="💻"/>
+                                    <RadioButton Style="{StaticResource EmojiRadioButtonStyle}" Content="💍"/>
+                                    <RadioButton Style="{StaticResource EmojiRadioButtonStyle}" Content="🎓"/>
+                                    <RadioButton Style="{StaticResource EmojiRadioButtonStyle}" Content="🛍️"/>
+                                    <RadioButton Style="{StaticResource EmojiRadioButtonStyle}" Content="🤑"/>
+                                    <RadioButton Style="{StaticResource EmojiRadioButtonStyle}" Content="🏝️"/>
+                                    <RadioButton Style="{StaticResource EmojiRadioButtonStyle}" Content="👶"/>
+                                    <RadioButton Style="{StaticResource EmojiRadioButtonStyle}" Content="📱"/>
+                                    <RadioButton Style="{StaticResource EmojiRadioButtonStyle}" Content="📸"/>
+                                    <RadioButton Style="{StaticResource EmojiRadioButtonStyle}" Content="🎸"/>
+                                    <RadioButton Style="{StaticResource EmojiRadioButtonStyle}" Content="🎮"/>
+                                    <RadioButton Style="{StaticResource EmojiRadioButtonStyle}" Content="🐶"/>
+                                </WrapPanel>
+                            </Border>
+
+                            <!-- Hedef Tutar -->
+                            <TextBox x:Name="TutarTextBox" Style="{StaticResource MaterialDesignOutlinedTextBox}" Margin="0,0,0,25" FontSize="16"
+                                     materialDesign:HintAssist.Hint="Hedef Tutar (Örn: 25000)" materialDesign:HintAssist.IsFloating="True" 
+                                     materialDesign:TextFieldAssist.HasClearButton="True" Padding="15"/>
+
+                            <!-- Para Birimi -->
+                            <ComboBox x:Name="ParaBirimiComboBox" DisplayMemberPath="Kod" SelectedValuePath="Id" FontSize="16"
+                                      Style="{StaticResource MaterialDesignOutlinedComboBox}" Margin="0,0,0,25" Padding="15"
+                                      materialDesign:HintAssist.Hint="Para Birimi" materialDesign:HintAssist.IsFloating="True"/>
+
+                            <!-- İlişkili Kasa -->
+                            <ComboBox x:Name="KasaComboBox" DisplayMemberPath="Ad" SelectedValuePath="Id" FontSize="16"
+                                      Style="{StaticResource MaterialDesignOutlinedComboBox}" Margin="0,0,0,25" Padding="15"
+                                      materialDesign:HintAssist.Hint="İlişkili Kasa (Birikim)" materialDesign:HintAssist.IsFloating="True"/>
+
+                            <!-- Son Tarih -->
+                            <DatePicker x:Name="SonTarihDatePicker" Style="{StaticResource MaterialDesignOutlinedDatePicker}" Margin="0,0,0,35" FontSize="16" Padding="15"
+                                        materialDesign:HintAssist.Hint="Hedeflenen Son Tarih" materialDesign:HintAssist.IsFloating="True"/>
+
+                            <!-- Kaydet Butonu -->
+                            <Button Content="HEDEFİ KAYDET" Click="KaydetButonu_Click" Style="{StaticResource MaterialDesignRaisedButton}"
+                                    Background="#4F46E5" BorderBrush="#4F46E5" Height="50" FontSize="16" FontWeight="Bold">
+                                <Button.Effect>
+                                    <DropShadowEffect Color="#4F46E5" Opacity="0.3" BlurRadius="15" ShadowDepth="4"/>
+                                </Button.Effect>
+                            </Button>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+
+                <!-- Sağ Pane: Hedeflerin Listesi -->
+                <Border Grid.Column="2" Background="{DynamicResource CardBackground}" CornerRadius="16" BorderBrush="#E2E8F0" BorderThickness="1">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#000000" Opacity="0.08" BlurRadius="20" ShadowDepth="2"/>
+                    </Border.Effect>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <Border Grid.Row="0" BorderBrush="#F1F5F9" BorderThickness="0,0,0,1" Padding="25,20">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="FormatListChecks" Width="24" Height="24" Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                <TextBlock Text="Aktif Hedeflerim" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                        
+                        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="25,20,15,20">
+                            <Grid>
+                                <ItemsControl x:Name="HedeflerItemsControl">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="12" Padding="20" Margin="0,0,0,20" Background="#F8FAFC"
+                                                    MouseLeftButtonDown="Card_MouseLeftButtonDown" Cursor="Hand">
+                                                <Border.Style>
+                                                    <Style TargetType="Border">
+                                                        <Setter Property="RenderTransform">
+                                                            <Setter.Value>
+                                                                <TranslateTransform Y="0"/>
+                                                            </Setter.Value>
+                                                        </Setter>
+                                                        <Style.Triggers>
+                                                            <Trigger Property="IsMouseOver" Value="True">
+                                                                <Setter Property="Background" Value="#FFFFFF"/>
+                                                                <Trigger.EnterActions>
+                                                                    <BeginStoryboard>
+                                                                        <Storyboard>
+                                                                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" To="-3" Duration="0:0:0.1"/>
+                                                                        </Storyboard>
+                                                                    </BeginStoryboard>
+                                                                </Trigger.EnterActions>
+                                                                <Trigger.ExitActions>
+                                                                    <BeginStoryboard>
+                                                                        <Storyboard>
+                                                                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" To="0" Duration="0:0:0.1"/>
+                                                                        </Storyboard>
+                                                                    </BeginStoryboard>
+                                                                </Trigger.ExitActions>
+                                                            </Trigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Border.Style>
+                                                <Border.Effect>
+                                                    <DropShadowEffect Color="#000000" Opacity="0.05" BlurRadius="15" ShadowDepth="3"/>
+                                                </Border.Effect>
+                                            <StackPanel>
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    
+                                                    <!-- Sol İkon/Yüzde Dairesi -->
+                                                    <Grid Grid.Column="0" Width="80" Height="80" Margin="0,0,20,0">
+                                                        <Ellipse Stroke="#E2E8F0" StrokeThickness="6" Width="80" Height="80"/>
+                                                        <Ellipse Stroke="{Binding DurumRenk}" StrokeThickness="6" StrokeDashArray="3 1" Width="80" Height="80"/>
+                                                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                                            <TextBlock Text="{Binding Yuzde, StringFormat={}{0:N0}%}" FontSize="20" FontWeight="ExtraBold" Foreground="{Binding DurumRenk}" HorizontalAlignment="Center"/>
+                                                        </StackPanel>
+                                                    </Grid>
+    
+                                                    <!-- Orta Bilgiler -->
+                                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                        <Grid>
+                                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                                <Grid Width="32" Height="32" Margin="0,0,10,0">
+                                                                    <TextBlock Text="{Binding Emoji}" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                                        <TextBlock.Style>
+                                                                            <Style TargetType="TextBlock">
+                                                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                                                <Style.Triggers>
+                                                                                    <DataTrigger Binding="{Binding GorselYolu}" Value="{x:Null}">
+                                                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                                                    </DataTrigger>
+                                                                                </Style.Triggers>
+                                                                            </Style>
+                                                                        </TextBlock.Style>
+                                                                    </TextBlock>
+                                                                    <Ellipse Width="32" Height="32">
+                                                                        <Ellipse.Style>
+                                                                            <Style TargetType="Ellipse">
+                                                                                <Setter Property="Visibility" Value="Visible"/>
+                                                                                <Setter Property="Fill">
+                                                                                    <Setter.Value>
+                                                                                        <ImageBrush ImageSource="{Binding GorselYolu, Converter={StaticResource ResimYoluCevirici}}" Stretch="UniformToFill"/>
+                                                                                    </Setter.Value>
+                                                                                </Setter>
+                                                                                <Style.Triggers>
+                                                                                    <DataTrigger Binding="{Binding GorselYolu}" Value="{x:Null}">
+                                                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                                                    </DataTrigger>
+                                                                                </Style.Triggers>
+                                                                            </Style>
+                                                                        </Ellipse.Style>
+                                                                    </Ellipse>
+                                                                </Grid>
+                                                                <TextBlock Text="{Binding Ad}" FontWeight="Bold" FontSize="20" Foreground="#1E293B" VerticalAlignment="Center"/>
+                                                            </StackPanel>
+                                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                                                <Button Style="{StaticResource MaterialDesignIconButton}" Click="DuzenleButonu_Click" Tag="{Binding}" Width="32" Height="32" Padding="4" Margin="0,0,8,0" ToolTip="Düzenle">
+                                                                    <materialDesign:PackIcon Kind="PencilOutline" Width="20" Height="20" Foreground="#3B82F6"/>
+                                                                </Button>
+                                                                <Button Style="{StaticResource MaterialDesignIconButton}" Click="SilButonu_Click" Tag="{Binding}" Width="32" Height="32" Padding="4" ToolTip="Sil">
+                                                                    <materialDesign:PackIcon Kind="DeleteOutline" Width="20" Height="20" Foreground="#EF4444"/>
+                                                                </Button>
+                                                            </StackPanel>
+                                                        </Grid>
+    
+                                                        <!-- İlerleme Çubuğu ve Rakamlar -->
+                                                        <Grid Margin="0,12,0,8">
+                                                            <ProgressBar Value="{Binding Yuzde}" Maximum="100" Height="10" BorderThickness="0"
+                                                                         Foreground="{Binding DurumRenk}" Background="#E2E8F0"/>
+                                                        </Grid>
+                                                        
+                                                        <Grid>
+                                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                                                                <TextBlock Text="{Binding ToplananTutarStr}" FontWeight="ExtraBold" FontSize="16" Foreground="{Binding DurumRenk}"/>
+                                                                <TextBlock Text=" / " Foreground="#94A3B8" FontSize="16" FontWeight="SemiBold" Margin="5,0"/>
+                                                                <TextBlock Text="{Binding HedefTutarStr}" Foreground="#64748B" FontSize="16" FontWeight="SemiBold"/>
+                                                            </StackPanel>
+                                                            
+                                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                                                <materialDesign:PackIcon Kind="CalendarClock" Foreground="#94A3B8" Width="16" Height="16" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                                                <TextBlock Text="{Binding ZamanDurumu}" Foreground="#64748B" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                                            </StackPanel>
+                                                        </Grid>
+    
+                                                        <!-- Motivasyon Mesajı -->
+                                                        <Border Background="#EFF6FF" CornerRadius="6" Padding="10,8" Margin="0,15,0,0" BorderBrush="#DBEAFE" BorderThickness="1">
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <materialDesign:PackIcon Kind="LightbulbOnOutline" Foreground="#3B82F6" Width="18" Height="18" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                                                <TextBlock Text="{Binding MotivasyonMesaji}" Foreground="#1E40AF" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                                            </StackPanel>
+                                                        </Border>
+                                                    </StackPanel>
+                                                </Grid>
+                                                
+                                                <!-- Detay Bölümü -->
+                                                <StackPanel Visibility="{Binding IsExpanded, Converter={StaticResource BoolToVisConverter}}" Margin="0,15,0,0">
+                                                    <Border BorderBrush="#E2E8F0" BorderThickness="0,1,0,0" Margin="0,0,0,15"/>
+                                                    
+                                                    <Grid Margin="0,0,0,15">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*"/>
+                                                            <ColumnDefinition Width="*"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        
+                                                        <!-- Sol Kolon: Genel Bilgiler -->
+                                                        <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                                            <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                                                <materialDesign:PackIcon Kind="Bank" Foreground="#64748B" Width="16" Height="16" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                                                <TextBlock Text="Birikim Kasası:" FontSize="13" Foreground="#64748B" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                                                <TextBlock Text="{Binding KasaAdi}" FontSize="13" Foreground="#1E293B" FontWeight="Bold" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                                            </StackPanel>
+                                                            <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                                                <materialDesign:PackIcon Kind="Calendar" Foreground="#64748B" Width="16" Height="16" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                                                <TextBlock Text="Başlangıç Tarihi:" FontSize="13" Foreground="#64748B" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                                                <TextBlock Text="{Binding BaslangicTarihiStr}" FontSize="13" Foreground="#1E293B" FontWeight="Bold" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                                            </StackPanel>
+                                                        </StackPanel>
+                                                        
+                                                        <!-- Sağ Kolon: Başlangıç Bakiyesi -->
+                                                        <StackPanel Grid.Column="1" HorizontalAlignment="Right">
+                                                            <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                                                <materialDesign:PackIcon Kind="ScaleBalance" Foreground="#64748B" Width="16" Height="16" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                                                <TextBlock Text="Başlangıç Bakiyesi:" FontSize="13" Foreground="#64748B" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                                                <TextBlock Text="{Binding BaslangicBakiyeStr}" FontSize="13" Foreground="#1E293B" FontWeight="Bold" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                                            </StackPanel>
+                                                        </StackPanel>
+                                                    </Grid>
+                                                    
+                                                    <!-- Geçmiş Listesi -->
+                                                    <TextBlock Text="Ekleme &amp; Çıkarma Geçmişi" FontSize="14" FontWeight="Bold" Foreground="#1E293B" Margin="0,5,0,8"/>
+                                                    
+                                                    <ItemsControl ItemsSource="{Binding Gecmis}">
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate>
+                                                                <Border BorderBrush="#F1F5F9" BorderThickness="0,0,0,1" Padding="0,8">
+                                                                    <Grid>
+                                                                        <Grid.ColumnDefinitions>
+                                                                            <ColumnDefinition Width="Auto"/>
+                                                                            <ColumnDefinition Width="100"/>
+                                                                            <ColumnDefinition Width="*"/>
+                                                                            <ColumnDefinition Width="Auto"/>
+                                                                        </Grid.ColumnDefinitions>
+                                                                        
+                                                                        <!-- Yön İkonu -->
+                                                                        <materialDesign:PackIcon Grid.Column="0" Kind="{Binding YonSembol}" Foreground="{Binding YonRenk}" Width="16" Height="16" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                                                        
+                                                                        <!-- Tarih -->
+                                                                        <TextBlock Grid.Column="1" Text="{Binding TarihStr}" FontSize="12" Foreground="#64748B" VerticalAlignment="Center"/>
+                                                                        
+                                                                        <!-- Açıklama -->
+                                                                        <TextBlock Grid.Column="2" Text="{Binding Aciklama}" FontSize="12" Foreground="#1E293B" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,10,0"/>
+                                                                        
+                                                                        <!-- Tutar -->
+                                                                        <TextBlock Grid.Column="3" Text="{Binding TutarStr}" FontSize="12" FontWeight="Bold" Foreground="{Binding YonRenk}" VerticalAlignment="Center"/>
+                                                                    </Grid>
+                                                                </Border>
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                    </ItemsControl>
+                                                    
+                                                    <!-- Geçmiş Boşsa Gösterilecek Mesaj -->
+                                                    <TextBlock Text="Henüz bu hedef için ekleme veya çıkarma hareketi yapılmadı." 
+                                                               FontSize="12" FontStyle="Italic" Foreground="#94A3B8" Margin="0,5,0,0">
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="TextBlock">
+                                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding Gecmis.Count}" Value="0">
+                                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            
+                            <!-- Boş Durum Mesajı -->
+                            <StackPanel x:Name="BosDurumMesaji" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,80,0,0">
+                                <StackPanel.Style>
+                                    <Style TargetType="StackPanel">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Items.Count, ElementName=HedeflerItemsControl}" Value="0">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </StackPanel.Style>
+                                <materialDesign:PackIcon Kind="TargetArrow" Width="80" Height="80" Foreground="#CBD5E1" HorizontalAlignment="Center"/>
+                                <TextBlock Text="Henüz hiçbir hedef eklemediniz." FontSize="20" FontWeight="Bold" Foreground="#64748B" Margin="0,20,0,5" HorizontalAlignment="Center"/>
+                                <TextBlock Text="Hayallerinize ulaşmak için soldaki formu kullanarak ilk adımınızı atın!" FontSize="15" Foreground="#94A3B8" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center"/>
+                            </StackPanel>
+                            </Grid>
+                        </ScrollViewer>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

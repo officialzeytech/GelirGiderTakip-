@@ -1,0 +1,142 @@
+<Window WindowState="Maximized" Icon="pack://application:,,,/Assets/app_icon.png" x:Class="Zeytech.GelirGiderTakip.UI.Gorunumler.ButcelerPenceresi"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="Aylık Bütçe Takibi"
+        Height="700" Width="900"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource WindowBackground}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="70"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Üst Bar -->
+        <Border Grid.Row="0" Background="{DynamicResource CardBackground}" BorderBrush="{DynamicResource CardBorder}" BorderThickness="0,0,0,1">
+            <Grid Margin="20,0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Style="{StaticResource MaterialDesignIconButton}"
+                            Click="GeriButonu_Click"
+                            Foreground="{DynamicResource TextSecondary}"
+                            ToolTip="Geri">
+                        <materialDesign:PackIcon Kind="ArrowLeft" Width="28" Height="28"/>
+                    </Button>
+                    <TextBlock Text="Aylık Bütçe Takibi"
+                              FontSize="24"
+                              FontWeight="Bold"
+                              Foreground="{DynamicResource TextPrimary}"
+                              VerticalAlignment="Center"
+                              Margin="15,0,0,0"/>
+                </StackPanel>
+
+                <Button HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Content="YENİ BÜTÇE"
+                        FontWeight="SemiBold"
+                        Click="YeniButceButonu_Click"
+                        Style="{StaticResource MaterialDesignRaisedButton}"
+                        Background="{DynamicResource PrimaryMain}"
+                        Foreground="{DynamicResource TextPrimary}">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="5"/>
+                        </Style>
+                    </Button.Resources>
+                </Button>
+            </Grid>
+        </Border>
+
+        <!-- İçerik -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="30,20">
+                
+                <TextBlock Text="Bu Ayın Bütçe Durumu" FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" Margin="0,0,0,15"/>
+
+                <ItemsControl x:Name="ButcelerItemsControl">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="{DynamicResource CardBackground}" CornerRadius="10" Padding="20" Margin="0,0,0,15">
+                                <Border.Effect>
+                                    <DropShadowEffect Color="#000000" Opacity="0.3" BlurRadius="10" ShadowDepth="2"/>
+                                </Border.Effect>
+                                
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+                                    
+                                    <Grid Grid.Row="0" Margin="0,0,0,10">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Border Width="30" Height="30" CornerRadius="15" Background="#F0F0F0" Margin="0,0,10,0">
+                                                <materialDesign:PackIcon Kind="Tag" Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#757575"/>
+                                            </Border>
+                                            <TextBlock Text="{Binding KategoriAd}" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                        
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                            <Button Style="{StaticResource MaterialDesignIconButton}" Width="32" Height="32" ToolTip="Düzenle" Click="DuzenleButonu_Click" Tag="{Binding ButceId}">
+                                                <materialDesign:PackIcon Kind="Pencil" Width="16" Height="16" Foreground="#1976D2"/>
+                                            </Button>
+                                            <Button Style="{StaticResource MaterialDesignIconButton}" Width="32" Height="32" ToolTip="Sil" Click="SilButonu_Click" Tag="{Binding ButceId}">
+                                                <materialDesign:PackIcon Kind="Delete" Width="16" Height="16" Foreground="#F44336"/>
+                                            </Button>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <Grid Grid.Row="1" Margin="0,0,0,8">
+                                        <TextBlock Text="{Binding HarcananTutarStr, StringFormat='Harcanan: {0}'}" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondary}" HorizontalAlignment="Left"/>
+                                        <TextBlock Text="{Binding KalanStr, StringFormat='Kalan: {0}'}" FontSize="15" FontWeight="Bold" Foreground="{Binding DurumRenk}" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="{Binding LimitStr, StringFormat='Limit: {0}'}" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondary}" HorizontalAlignment="Right"/>
+                                    </Grid>
+
+                                    <ProgressBar Grid.Row="2" Height="15" Value="{Binding Yuzde}" Maximum="100" Minimum="0">
+                                        <ProgressBar.Style>
+                                            <Style TargetType="ProgressBar">
+                                                <Setter Property="Background" Value="#E0E0E0"/>
+                                                <Setter Property="BorderBrush" Value="Transparent"/>
+                                                <Setter Property="BorderThickness" Value="0"/>
+                                                <Setter Property="Foreground" Value="{Binding DurumRenk}"/>
+                                            </Style>
+                                        </ProgressBar.Style>
+                                        <ProgressBar.Resources>
+                                            <Style TargetType="Border">
+                                                <Setter Property="CornerRadius" Value="7"/>
+                                            </Style>
+                                        </ProgressBar.Resources>
+                                    </ProgressBar>
+                                    
+                                    <TextBlock Grid.Row="2" Text="{Binding YuzdeStr}" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="11" FontWeight="Bold" Foreground="White" Margin="0,1,0,0">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Yuzde}" Value="0">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <TextBlock x:Name="BosListeMesajiTextBlock"
+                          Text="Henüz bütçe bulunmuyor. Yeni eklemek için 'YENİ BÜTÇE' butonuna tıklayın."
+                          FontSize="16"
+                          Foreground="#9E9E9E"
+                          TextAlignment="Center"
+                          Margin="0,50,0,0"
+                          Visibility="Collapsed"/>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>
+

@@ -1,0 +1,517 @@
+<Window WindowState="Normal" Icon="pack://application:,,,/Assets/app_icon.png" x:Class="Zeytech.GelirGiderTakip.UI.Gorunumler.KasaYonetimi"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="Kasa Yönetimi" Height="780" Width="1200"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        MouseDown="Window_MouseDown">
+
+    <Border CornerRadius="20" Background="{DynamicResource WindowBackground}" BorderBrush="#E2E8F0" BorderThickness="1" Margin="10">
+        <Border.Effect>
+            <DropShadowEffect Color="#000000" Opacity="0.15" BlurRadius="30" ShadowDepth="5"/>
+        </Border.Effect>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Üst Header -->
+            <Border Grid.Row="0" CornerRadius="20,20,0,0" Padding="30,20">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#059669" Offset="0"/> <!-- Emerald -->
+                        <GradientStop Color="#0D9488" Offset="1"/> <!-- Teal -->
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <StackPanel Grid.Column="0" Orientation="Horizontal">
+                        <Border Background="#33ffffff" CornerRadius="12" Padding="12" Margin="0,0,20,0">
+                            <materialDesign:PackIcon Kind="Safe" Width="36" Height="36" Foreground="White" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Kasa ve Hesap Yönetimi" FontSize="28" FontWeight="ExtraBold" Foreground="White"/>
+                            <TextBlock Text="Tüm nakit, vadesiz, birikim kasalarınızı ve kredi kartı borç limitlerinizi yönetin." FontSize="14" Foreground="#E0F2FE" Margin="0,5,0,0" Opacity="0.9"/>
+                        </StackPanel>
+                    </StackPanel>
+                    
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Style="{StaticResource MaterialDesignRaisedButton}"
+                                Background="#00B4D8" BorderBrush="#00B4D8" Foreground="White"
+                                Click="YeniKasaEkleButonu_Click" Height="40" Margin="0,0,10,0"
+                                ToolTip="Yeni kasa veya hesap ekle">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="Plus" Width="20" Height="20" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="YENİ KASA" FontWeight="Bold" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Style="{StaticResource MaterialDesignRaisedButton}"
+                                Background="#FF9800" BorderBrush="#FF9800" Foreground="White"
+                                Click="TransferYapButonu_Click" Height="40" Margin="0,0,10,0"
+                                ToolTip="Kasalar arası bakiye transferi yap">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="SwapHorizontal" Width="20" Height="20" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="TRANSFER" FontWeight="Bold" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        
+                        <Button Style="{StaticResource MaterialDesignIconButton}" Click="MaximizeRestore_Click" Margin="10,0,0,0" ToolTip="Tam Ekran / Küçült" Foreground="White">
+                            <materialDesign:PackIcon x:Name="MaximizeIcon" Kind="Fullscreen" Width="22" Height="22"/>
+                        </Button>
+                        <Button Style="{StaticResource MaterialDesignIconButton}" Click="KapatButonu_Click" Margin="0,0,0,0" ToolTip="Kapat" Foreground="White">
+                            <materialDesign:PackIcon Kind="Close" Width="24" Height="24"/>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+        <Grid Grid.Row="1" Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="15"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            
+            <!-- TOP PANEL: Kasa Özet Kartları -->
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="15"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="15"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="15"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                
+                <!-- Card 1: Toplam Varlık -->
+                <Border Grid.Column="0" CornerRadius="10" Padding="15">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#0F172A" Offset="0"/>
+                            <GradientStop Color="#1E293B" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <Border.Effect>
+                        <DropShadowEffect Color="Black" Opacity="0.15" BlurRadius="8" ShadowDepth="1"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <TextBlock Text="Toplam Net Varlık" FontSize="11" Foreground="#94A3B8" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="ToplamNetVarlikText" Text="0,00 ₺" FontSize="18" FontWeight="Bold" Foreground="White" Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Card 2: Nakit / Cüzdan -->
+                <Border Grid.Column="2" Background="{DynamicResource CardBackground}" BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" CornerRadius="10" Padding="15">
+                    <Border.Effect>
+                        <DropShadowEffect Color="Black" Opacity="0.05" BlurRadius="6" ShadowDepth="1"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <TextBlock Text="Nakit Cüzdanlar" FontSize="11" Foreground="{DynamicResource TextSecondary}" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="NakitToplamText" Text="0,00 ₺" FontSize="18" FontWeight="Bold" Foreground="#10B981" Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Card 3: Banka Hesapları -->
+                <Border Grid.Column="4" Background="{DynamicResource CardBackground}" BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" CornerRadius="10" Padding="15">
+                    <Border.Effect>
+                        <DropShadowEffect Color="Black" Opacity="0.05" BlurRadius="6" ShadowDepth="1"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <TextBlock Text="Banka Hesapları" FontSize="11" Foreground="{DynamicResource TextSecondary}" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="BankaToplamText" Text="0,00 ₺" FontSize="18" FontWeight="Bold" Foreground="#3B82F6" Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Card 4: Kredi Kartı Borçları -->
+                <Border Grid.Column="6" Background="{DynamicResource CardBackground}" BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" CornerRadius="10" Padding="15">
+                    <Border.Effect>
+                        <DropShadowEffect Color="Black" Opacity="0.05" BlurRadius="6" ShadowDepth="1"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <TextBlock Text="Kredi Kartları (Borç/Limit)" FontSize="11" Foreground="{DynamicResource TextSecondary}" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="KrediKartiToplamText" Text="0,00 ₺" FontSize="18" FontWeight="Bold" Foreground="#EF4444" Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- COLUMNS PANEL -->
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="6*"/>
+                    <ColumnDefinition Width="15"/>
+                    <ColumnDefinition Width="4*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- SOL PANEL: Kasa Listesi -->
+                <Grid Grid.Column="0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Filtreler Paneli -->
+                    <Border Grid.Row="0" Margin="0,0,0,15" Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="12" BorderBrush="{DynamicResource CardBorder}" BorderThickness="1">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="3*"/>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition Width="2*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <TextBox x:Name="AramaTextBox" Grid.Column="0"
+                                     materialDesign:HintAssist.Hint="Kasa adı veya açıklama ara..."
+                                     Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                                     TextChanged="AramaTextBox_TextChanged"
+                                     FontSize="14" Height="46"
+                                     VerticalContentAlignment="Center"/>
+
+                            <ComboBox x:Name="TurFiltreComboBox" Grid.Column="2" SelectedIndex="0"
+                                      Style="{StaticResource MaterialDesignOutlinedComboBox}"
+                                      SelectionChanged="TurFiltreComboBox_SelectionChanged"
+                                      FontSize="14" Height="46"
+                                      VerticalContentAlignment="Center">
+                                <ComboBoxItem Content="Tüm Türler"/>
+                                <ComboBoxItem Content="Vadesiz Banka Hesabı"/>
+                                <ComboBoxItem Content="Nakit / Cüzdan"/>
+                                <ComboBoxItem Content="Kredi Kartı"/>
+                                <ComboBoxItem Content="Vadeli Mevduat Hesabı"/>
+                                <ComboBoxItem Content="Yatırım Hesabı"/>
+                                <ComboBoxItem Content="Altın Hesabı"/>
+                                <ComboBoxItem Content="Döviz Hesabı"/>
+                                <ComboBoxItem Content="Kripto Cüzdan"/>
+                                <ComboBoxItem Content="Bireysel Emeklilik (BES)"/>
+                                <ComboBoxItem Content="Kumbara"/>
+                                <ComboBoxItem Content="Banka Kartı (Debit)"/>
+                                <ComboBoxItem Content="Sanal Kart"/>
+                                <ComboBoxItem Content="Hisse Senedi Hesabı"/>
+                                <ComboBoxItem Content="Gayrimenkul Yatırımı"/>
+                                <ComboBoxItem Content="Çek / Senet Hesabı"/>
+                                <ComboBoxItem Content="Diğer"/>
+                            </ComboBox>
+                        </Grid>
+                    </Border>
+
+                    <!-- Kasa Listesi Kartları -->
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <ItemsControl x:Name="KasalarItemsControl">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel Orientation="Horizontal" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="{DynamicResource CardBackground}" BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" CornerRadius="12" Margin="5" Padding="15" Width="280" MouseLeftButtonUp="KasaKart_Click" Cursor="Hand">
+                                        <Border.Effect>
+                                            <DropShadowEffect Color="#000000" Opacity="0.05" BlurRadius="8" ShadowDepth="2"/>
+                                        </Border.Effect>
+                                        <Grid>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                            </Grid.RowDefinitions>
+                                            
+                                            <!-- Başlık ve İkonlar -->
+                                            <Grid Grid.Row="0" Margin="0,0,0,10">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Border Background="{DynamicResource PrimaryLight}" CornerRadius="8" Padding="8" Margin="0,0,10,0">
+                                                    <materialDesign:PackIcon Kind="Bank" Width="24" Height="24" Foreground="{DynamicResource PrimaryDark}"/>
+                                                </Border>
+                                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding Ad}" FontWeight="Bold" FontSize="16" Foreground="{DynamicResource TextPrimary}" TextTrimming="CharacterEllipsis"/>
+                                                    <TextBlock Text="{Binding Turu}" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                                                </StackPanel>
+                                            </Grid>
+                                            
+                                            <!-- Bakiye -->
+                                            <StackPanel Grid.Row="1" Margin="0,0,0,10">
+                                                <TextBlock Text="Mevcut Bakiye" FontSize="11" Foreground="{DynamicResource TextMuted}"/>
+                                                <TextBlock Text="{Binding Bakiye}" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource PrimaryMain}"/>
+                                            </StackPanel>
+                                            
+                                            <Separator Grid.Row="2" Margin="0,5,0,10" Background="{DynamicResource CardBorder}"/>
+                                            
+                                            <!-- Alt Bilgi ve Butonlar -->
+                                            <Grid Grid.Row="3">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding IslemSayisi, StringFormat='{}İşlem: {0}'}" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                                    <Button Style="{StaticResource MaterialDesignIconButton}" Click="DuzenleButonu_Click" Tag="{Binding}" Width="32" Height="32" Padding="0" Margin="0,0,5,0" ToolTip="Kasa Düzenle">
+                                                        <materialDesign:PackIcon Kind="Pencil" Width="16" Height="16" Foreground="#2196F3"/>
+                                                    </Button>
+                                                    <Button Style="{StaticResource MaterialDesignIconButton}" Click="SilButonu_Click" Tag="{Binding OrjinalKasa}" Width="32" Height="32" Padding="0" ToolTip="Kasa Sil">
+                                                        <materialDesign:PackIcon Kind="Delete" Width="16" Height="16" Foreground="#F44336"/>
+                                                    </Button>
+                                                </StackPanel>
+                                            </Grid>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Grid>
+
+                <!-- SAĞ PANEL: Seçili Kasa Detayları -->
+                <Border Grid.Column="2" Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="15">
+                    <Border.Effect>
+                        <DropShadowEffect Color="Black" Opacity="0.1" BlurRadius="5"/>
+                    </Border.Effect>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        
+                        <TextBlock x:Name="SeciliKasaBaslik" Text="Kasa Detayları" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}" Grid.Row="0" Margin="0,0,0,5"/>
+                        <TextBlock x:Name="SeciliKasaAltBaslik" Text="Son 10 İşlem listeleniyor." FontSize="12" Foreground="{DynamicResource TextMuted}" Grid.Row="1" Margin="0,0,0,15"/>
+
+                        <!-- Kasa Özet Kartları -->
+                        <Grid Grid.Row="2" Margin="0,0,0,20" x:Name="KasaOzetKartlariPanel" Visibility="Collapsed">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Toplam Gelir -->
+                            <Border Grid.Column="0" CornerRadius="12" Padding="15">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                        <GradientStop Color="#059669" Offset="0"/> <!-- Emerald -->
+                                        <GradientStop Color="#10B981" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                                <StackPanel>
+                                    <materialDesign:PackIcon Kind="ArrowDownCircle" Width="24" Height="24" Foreground="#D1FAE5" Margin="0,0,0,8"/>
+                                    <TextBlock Text="Toplam Gelir" FontSize="12" Foreground="#D1FAE5" FontWeight="SemiBold"/>
+                                    <TextBlock x:Name="KasaToplamGelirText" Text="0,00 ₺" FontSize="16" FontWeight="ExtraBold" Foreground="White" Margin="0,2,0,0"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Toplam Gider -->
+                            <Border Grid.Column="2" CornerRadius="12" Padding="15">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                        <GradientStop Color="#DC2626" Offset="0"/> <!-- Red -->
+                                        <GradientStop Color="#EF4444" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                                <StackPanel>
+                                    <materialDesign:PackIcon Kind="ArrowUpCircle" Width="24" Height="24" Foreground="#FEE2E2" Margin="0,0,0,8"/>
+                                    <TextBlock Text="Toplam Gider" FontSize="12" Foreground="#FEE2E2" FontWeight="SemiBold"/>
+                                    <TextBlock x:Name="KasaToplamGiderText" Text="0,00 ₺" FontSize="16" FontWeight="ExtraBold" Foreground="White" Margin="0,2,0,0"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Net Bakiye -->
+                            <Border Grid.Column="4" CornerRadius="12" Padding="15">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                        <GradientStop Color="#2563EB" Offset="0"/> <!-- Blue -->
+                                        <GradientStop Color="#3B82F6" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                                <StackPanel>
+                                    <materialDesign:PackIcon Kind="Wallet" Width="24" Height="24" Foreground="#DBEAFE" Margin="0,0,0,8"/>
+                                    <TextBlock Text="Net Bakiye" FontSize="12" Foreground="#DBEAFE" FontWeight="SemiBold"/>
+                                    <TextBlock x:Name="KasaNetBakiyeText" Text="0,00 ₺" FontSize="16" FontWeight="ExtraBold" Foreground="White" Margin="0,2,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <!-- Kredi Kartı Detay Paneli -->
+                        <Border x:Name="KrediKartiDetayPanel" Grid.Row="3" Background="{DynamicResource WindowBackground}" 
+                                BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" CornerRadius="12" Padding="15" Margin="0,0,0,20" Visibility="Collapsed">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <materialDesign:PackIcon Kind="CreditCardSettings" Width="20" Height="20" Foreground="{DynamicResource PrimaryMain}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <TextBlock Grid.Column="1" Text="Kredi Kartı Kapsamlı Bilgileri" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center"/>
+                                </Grid>
+                                
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="15"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    
+                                    <!-- Limitler -->
+                                    <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,0,10">
+                                        <TextBlock Text="Kart Limiti" FontSize="11" Foreground="{DynamicResource TextSecondary}"/>
+                                        <TextBlock x:Name="TxtKartLimiti" Text="0,00 ₺" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/>
+                                    </StackPanel>
+                                    
+                                    <StackPanel Grid.Row="0" Grid.Column="2" Margin="0,0,0,10">
+                                        <TextBlock Text="Kullanılabilir Limit" FontSize="11" Foreground="{DynamicResource TextSecondary}"/>
+                                        <TextBlock x:Name="TxtKullanilabilirLimit" Text="0,00 ₺" FontSize="15" FontWeight="Bold" Foreground="#10B981"/>
+                                    </StackPanel>
+                                    
+                                    <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,0,10">
+                                        <TextBlock Text="Nakit Avans Limiti" FontSize="11" Foreground="{DynamicResource TextSecondary}"/>
+                                        <TextBlock x:Name="TxtNakitAvansLimiti" Text="0,00 ₺" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/>
+                                    </StackPanel>
+                                    
+                                    <StackPanel Grid.Row="1" Grid.Column="2" Margin="0,0,0,10">
+                                        <TextBlock Text="Kullanılabilir Nakit Avans" FontSize="11" Foreground="{DynamicResource TextSecondary}"/>
+                                        <TextBlock x:Name="TxtKullanilabilirNakitAvans" Text="0,00 ₺" FontSize="15" FontWeight="Bold" Foreground="#10B981"/>
+                                    </StackPanel>
+                                    
+                                    <!-- Tarihler -->
+                                    <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,0,0,10">
+                                        <TextBlock Text="Sonraki Hesap Kesim Tarihi" FontSize="11" Foreground="{DynamicResource TextSecondary}"/>
+                                        <TextBlock x:Name="TxtSonrakiHesapKesim" Text="-" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/>
+                                    </StackPanel>
+                                    
+                                    <StackPanel Grid.Row="2" Grid.Column="2" Margin="0,0,0,10">
+                                        <TextBlock Text="Sonraki Son Ödeme Tarihi" FontSize="11" Foreground="{DynamicResource TextSecondary}"/>
+                                        <TextBlock x:Name="TxtSonrakiSonOdeme" Text="-" FontSize="14" FontWeight="Bold" Foreground="#EF4444"/>
+                                    </StackPanel>
+                                    
+                                    <!-- Bankkart Liralar -->
+                                    <StackPanel Grid.Row="3" Grid.Column="0" Margin="0,0,0,5" x:Name="PnlKazanilanBankkartLira">
+                                        <TextBlock Text="Kazanılan Bankkart Lira" FontSize="11" Foreground="{DynamicResource TextSecondary}"/>
+                                        <TextBlock x:Name="TxtKazanilanBankkartLira" Text="0,00 ₺" FontSize="14" FontWeight="Bold" Foreground="#E2B93B"/>
+                                    </StackPanel>
+                                    
+                                    <StackPanel Grid.Row="3" Grid.Column="2" Margin="0,0,0,5" x:Name="PnlToplamBankkartLira">
+                                        <TextBlock Text="Toplam Bankkart Lira" FontSize="11" Foreground="{DynamicResource TextSecondary}"/>
+                                        <TextBlock x:Name="TxtToplamBankkartLira" Text="0,00 ₺" FontSize="14" FontWeight="Bold" Foreground="#E2B93B"/>
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <ScrollViewer Grid.Row="4" VerticalScrollBarVisibility="Auto" Margin="0,0,-5,0" Padding="0,0,5,0">
+                            <ItemsControl x:Name="KasaIslemleriDataGrid">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="{DynamicResource WindowBackground}" CornerRadius="10" Margin="0,0,0,10" Padding="15" BorderBrush="{DynamicResource CardBorder}" BorderThickness="1">
+                                            <Border.Effect>
+                                                <DropShadowEffect Color="Black" Opacity="0.05" BlurRadius="10" ShadowDepth="2"/>
+                                            </Border.Effect>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="5"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+
+                                                <!-- Renk Şeridi -->
+                                                <Border Grid.Column="0" CornerRadius="3" Margin="-15,-15,0,-15">
+                                                    <Border.Style>
+                                                        <Style TargetType="Border">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Tur}" Value="Gelir">
+                                                                    <Setter Property="Background" Value="#10B981"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Tur}" Value="Gider">
+                                                                    <Setter Property="Background" Value="#EF4444"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Tur}" Value="Transfer">
+                                                                    <Setter Property="Background" Value="#8B5CF6"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Border.Style>
+                                                </Border>
+
+                                                <!-- İkon Alanı -->
+                                                <Border Grid.Column="1" Width="40" Height="40" CornerRadius="20" Background="#F1F5F9" Margin="15,0,15,0">
+                                                    <materialDesign:PackIcon Width="20" Height="20" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                        <materialDesign:PackIcon.Style>
+                                                            <Style TargetType="materialDesign:PackIcon">
+                                                                <Setter Property="Foreground" Value="#64748B"/>
+                                                                <Setter Property="Kind" Value="Cash"/>
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding Tur}" Value="Gelir">
+                                                                        <Setter Property="Kind" Value="TrendingUp"/>
+                                                                        <Setter Property="Foreground" Value="#10B981"/>
+                                                                    </DataTrigger>
+                                                                    <DataTrigger Binding="{Binding Tur}" Value="Gider">
+                                                                        <Setter Property="Kind" Value="TrendingDown"/>
+                                                                        <Setter Property="Foreground" Value="#EF4444"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </materialDesign:PackIcon.Style>
+                                                    </materialDesign:PackIcon>
+                                                </Border>
+
+                                                <!-- Tarih ve Kategori -->
+                                                <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding IslemTarihi, StringFormat=dd MMM yyyy}" FontSize="12" Foreground="{DynamicResource TextMuted}" FontWeight="SemiBold" Margin="0,0,0,2"/>
+                                                    <TextBlock Text="{Binding Kategori.Ad, FallbackValue='Kategorisiz İşlem'}" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}" TextTrimming="CharacterEllipsis"/>
+                                                </StackPanel>
+
+                                                <!-- Tutar -->
+                                                <TextBlock Grid.Column="3" FontSize="16" FontWeight="ExtraBold" VerticalAlignment="Center">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock">
+                                                            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Tur}" Value="Gelir">
+                                                                    <Setter Property="Foreground" Value="#10B981"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Tur}" Value="Gider">
+                                                                    <Setter Property="Foreground" Value="#EF4444"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                    <TextBlock.Text>
+                                                        <MultiBinding StringFormat="{}{0:N2} {1}">
+                                                            <Binding Path="Tutar"/>
+                                                            <Binding Path="ParaBirimi.Sembol"/>
+                                                        </MultiBinding>
+                                                    </TextBlock.Text>
+                                                </TextBlock>
+
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </Grid>
+                </Border>
+            </Grid>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

@@ -1,0 +1,151 @@
+<Window WindowState="Maximized" Icon="pack://application:,,,/Assets/app_icon.png" x:Class="Zeytech.GelirGiderTakip.UI.Gorunumler.AboneliklerPenceresi"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="Abonelik Yönetimi"
+        Height="650" Width="900"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource WindowBackground}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="70"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Üst Bar -->
+        <Border Grid.Row="0" Background="{DynamicResource CardBackground}" BorderBrush="{DynamicResource CardBorder}" BorderThickness="0,0,0,1">
+            <Grid Margin="20,0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Style="{StaticResource MaterialDesignIconButton}"
+                            Click="GeriButonu_Click"
+                            Foreground="{DynamicResource TextSecondary}"
+                            ToolTip="Geri">
+                        <materialDesign:PackIcon Kind="ArrowLeft" Width="28" Height="28"/>
+                    </Button>
+                    <TextBlock Text="Abonelik Yönetimi"
+                              FontSize="24"
+                              FontWeight="Bold"
+                              Foreground="{DynamicResource TextPrimary}"
+                              VerticalAlignment="Center"
+                              Margin="15,0,0,0"/>
+                </StackPanel>
+
+                <Button HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Content="YENİ ABONELİK"
+                        FontWeight="SemiBold"
+                        Click="YeniAbonelikButonu_Click"
+                        Style="{StaticResource MaterialDesignRaisedButton}"
+                        Background="{DynamicResource PrimaryMain}"
+                        Foreground="{DynamicResource TextPrimary}">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="5"/>
+                        </Style>
+                    </Button.Resources>
+                </Button>
+            </Grid>
+        </Border>
+
+        <!-- İçerik -->
+        <Border Grid.Row="1" Margin="30,20" Background="{DynamicResource CardBackground}" CornerRadius="10" BorderBrush="#E2E8F0" BorderThickness="1">
+            <Border.Effect>
+                <DropShadowEffect Color="#0F172A" Opacity="0.05" BlurRadius="12" ShadowDepth="2"/>
+            </Border.Effect>
+            
+            <Grid>
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+                    <DataGrid x:Name="AboneliklerDataGrid"
+                             AutoGenerateColumns="False"
+                             CanUserAddRows="False"
+                             IsReadOnly="True"
+                             HeadersVisibility="Column"
+                             GridLinesVisibility="Horizontal"
+                             Background="Transparent"
+                             Foreground="{DynamicResource TextPrimary}"
+                             FontSize="14"
+                             VerticalScrollBarVisibility="Auto"
+                             HorizontalScrollBarVisibility="Auto">
+                    
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Durum" Binding="{Binding Aktifmi, StringFormat={}{0}}" Width="90">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Aktifmi}" Value="True">
+                                            <Setter Property="Text" Value="Aktif"/>
+                                            <Setter Property="Foreground" Value="#4CAF50"/>
+                                            <Setter Property="FontWeight" Value="Bold"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding Aktifmi}" Value="False">
+                                            <Setter Property="Text" Value="Pasif"/>
+                                            <Setter Property="Foreground" Value="#F44336"/>
+                                            <Setter Property="FontWeight" Value="Bold"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                        
+                        <DataGridTextColumn Header="Abonelik Adı" Binding="{Binding Ad}" Width="*"/>
+                        
+                        <DataGridTemplateColumn Header="Tutar" Width="120">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock FontWeight="SemiBold">
+                                        <TextBlock.Text>
+                                            <MultiBinding StringFormat="{}{0:N2} {1}">
+                                                <Binding Path="Tutar"/>
+                                                <Binding Path="ParaBirimi.Sembol"/>
+                                            </MultiBinding>
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        
+                        <DataGridTextColumn Header="Periyot (Gün)" Binding="{Binding PeriyotGun}" Width="120"/>
+                        <DataGridTextColumn Header="Sonraki Ödeme" Binding="{Binding SonrakiOdemeTarihi, StringFormat=dd.MM.yyyy}" Width="120"/>
+                        <DataGridTextColumn Header="Kasa" Binding="{Binding Kasa.Ad}" Width="130"/>
+                        
+                        <!-- İşlemler -->
+                        <DataGridTemplateColumn Header="İşlemler" Width="100">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                        <Button Style="{StaticResource MaterialDesignIconButton}"
+                                               Click="DuzenleButonu_Click"
+                                               Tag="{Binding}"
+                                               ToolTip="Düzenle"
+                                               Width="30" Height="30">
+                                            <materialDesign:PackIcon Kind="Pencil" Width="18" Height="18" Foreground="#1976D2"/>
+                                        </Button>
+                                        
+                                        <Button Style="{StaticResource MaterialDesignIconButton}"
+                                               Click="SilButonu_Click"
+                                               Tag="{Binding}"
+                                               ToolTip="Sil"
+                                               Width="30" Height="30">
+                                            <materialDesign:PackIcon Kind="Delete" Width="18" Height="18" Foreground="#F44336"/>
+                                        </Button>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+                </ScrollViewer>
+
+                <TextBlock x:Name="BosListeMesajiTextBlock"
+                          Text="Henüz abonelik bulunmuyor. Yeni eklemek için 'YENİ ABONELİK' butonuna tıklayın."
+                          FontSize="16"
+                          Foreground="#9E9E9E"
+                          TextAlignment="Center"
+                          VerticalAlignment="Center"
+                          Visibility="Collapsed"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
+
